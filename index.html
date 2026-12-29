@@ -1,0 +1,3488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="國語複習樂園">
+<title>一上國語期末考複習互動樂園</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-cream: #FAF5EC;
+  --bg-dot: #E8DEC8;
+  --card: #FFFFFF;
+  --ink: #433730;
+  --ink-soft: #75655A;
+  --border: #4A3E36;
+  --shadow-color: #4A3E36;
+
+  --peach-bg: #FFDCD4;
+  --peach-soft: #FFF1EE;
+  --peach-deep: #B5432F;
+  --peach-accent: #F47C63;
+
+  --mint-bg: #CEEFE0;
+  --mint-soft: #EDFBF3;
+  --mint-deep: #226B4D;
+  --mint-accent: #42AE7E;
+
+  --sky-bg: #CFEAFF;
+  --sky-soft: #EEF7FF;
+  --sky-deep: #1F5B88;
+  --sky-accent: #4DA3E0;
+
+  --butter-bg: #FFF1A8;
+  --butter-soft: #FFFBE0;
+  --butter-deep: #8A5E00;
+  --butter-accent: #F2BA26;
+
+  --lav-bg: #EAE0FA;
+  --lav-soft: #F6F1FF;
+  --lav-deep: #5B3C8D;
+  --lav-accent: #9570D4;
+
+  --font-round: 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  --font-zh: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Heiti TC', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(var(--bg-dot) 1.6px, transparent 1.6px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-round);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 2.5px solid var(--border);
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--shadow-color);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--shadow-color);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hidden { display: none !important; }
+
+/* ==================== TOP BAR ==================== */
+.topbar {
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  background: rgba(255, 252, 245, 0.92);
+  border-bottom: 2.5px solid var(--border);
+  gap: 10px;
+  z-index: 20;
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.btn-nav.wrong-btn {
+  background: var(--lav-bg);
+  color: var(--lav-deep);
+}
+
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: var(--butter-bg);
+  color: var(--butter-deep);
+  border: 2.5px solid var(--border);
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 0 var(--shadow-color);
+}
+
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--peach-accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+/* ==================== MAIN STAGE ==================== */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ==================== RIGHT-SIDE VERTICAL ZHUYIN ==================== */
+.zy-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 10px;
+  column-gap: 2px;
+  line-height: 1.25;
+}
+
+.zy-token {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  position: relative;
+}
+
+.zy-token .hz {
+  font-family: var(--font-zh);
+  font-weight: 700;
+  line-height: 1.05;
+  display: inline-block;
+}
+
+.zy-token .zy-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.08em;
+  min-width: 0.56em;
+  position: relative;
+  font-family: var(--font-zh);
+  color: #5C4E45;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.zy-token .zy-neutral {
+  font-size: 0.36em;
+  line-height: 0.45;
+  height: 0.45em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  margin-bottom: 0.04em;
+}
+
+.zy-token .zy-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  line-height: 0.98;
+}
+
+.zy-token .zy-sym {
+  font-size: 0.31em;
+  line-height: 1.02;
+  display: block;
+}
+
+.zy-token .zy-tone {
+  position: absolute;
+  left: calc(100% - 0.02em);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.30em;
+  font-weight: 900;
+  line-height: 1;
+  color: #5C4E45;
+}
+
+.zy-token .zy-box.has-tone {
+  padding-right: 0.24em;
+}
+
+.zy-token .zy-box.no-zy {
+  min-width: 0;
+  margin-left: 0;
+}
+
+.zy-punct {
+  font-family: var(--font-zh);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.05em;
+  line-height: 1;
+}
+
+/* Standalone big zhuyin display (e.g., clue card or MCQ option) */
+.zy-big {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: var(--font-zh);
+  font-weight: 800;
+  line-height: 1.05;
+}
+.zy-big .zb-neutral {
+  font-size: 0.65em;
+  line-height: 0.55;
+  height: 0.45em;
+  margin-bottom: 0.05em;
+}
+.zy-big .zb-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.zy-big .zb-sym {
+  font-size: 1em;
+  line-height: 1.06;
+}
+.zy-big .zb-tone {
+  position: absolute;
+  left: calc(100% + 0.04em);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85em;
+  font-weight: 900;
+}
+.zy-big.has-tone {
+  padding-right: 0.65em;
+}
+
+/* ==================== STICKER CARD ==================== */
+.card {
+  background: var(--card);
+  border: 2.5px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 4px 0 var(--shadow-color);
+}
+
+/* ==================== HOME VIEW ==================== */
+.home-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #FFF7DA 0%, #FFEAE3 55%, #E7F6FF 100%);
+  border: 2.5px solid var(--border);
+  border-radius: 26px;
+  box-shadow: 0 4px 0 var(--shadow-color);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-title {
+  margin: 0 0 4px 0;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mini-stat {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 14px;
+  text-align: center;
+  box-shadow: 0 2px 0 var(--shadow-color);
+  min-width: 84px;
+}
+.mini-stat .num {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.mini-stat .lbl {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.unit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 18px 16px;
+  border-radius: 26px;
+  border: 2.5px solid var(--border);
+  box-shadow: 0 5px 0 var(--shadow-color);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.unit-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--shadow-color);
+}
+.unit-card.u1 { background: linear-gradient(180deg, #FFF5F2 0%, #FFE1D9 100%); }
+.unit-card.u2 { background: linear-gradient(180deg, #F3FCF7 0%, #D3F2E2 100%); }
+.unit-card.u3 { background: linear-gradient(180deg, #F2F9FF 0%, #D3ECFF 100%); }
+
+.unit-icon-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.unit-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.9);
+  border: 2px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.unit-title {
+  margin: 0 0 6px 0;
+  font-size: 1.42rem;
+  font-weight: 900;
+}
+.unit-desc {
+  margin: 0 0 12px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  background: rgba(255,255,255,0.85);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.u1 .progress-bar-fill { background: var(--peach-accent); }
+.u2 .progress-bar-fill { background: var(--mint-accent); }
+.u3 .progress-bar-fill { background: var(--sky-accent); }
+
+.unit-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.home-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-wrong-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: var(--lav-bg);
+  color: var(--lav-deep);
+  font-size: 1rem;
+  font-weight: 900;
+  border-radius: 18px;
+}
+
+.btn-reset-quiet {
+  padding: 9px 15px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: rgba(255,255,255,0.75);
+  border-radius: 14px;
+}
+
+/* ==================== CONTROL STRIP ==================== */
+.control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.pill-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.85);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 3px;
+  gap: 3px;
+  box-shadow: 0 2px 0 rgba(74,62,54,0.18);
+}
+
+.pill-btn {
+  border: none;
+  box-shadow: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: transparent;
+  color: var(--ink-soft);
+  transition: background-color 0.15s, color 0.15s;
+}
+.pill-btn:active { transform: none; box-shadow: none; }
+.pill-btn.active {
+  background: var(--butter-bg);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--border);
+}
+.pill-btn.active-mint {
+  background: var(--mint-bg);
+  color: var(--mint-deep);
+  box-shadow: inset 0 0 0 2px var(--border);
+}
+.pill-btn.active-sky {
+  background: var(--sky-bg);
+  color: var(--sky-deep);
+  box-shadow: inset 0 0 0 2px var(--border);
+}
+.pill-btn.active-peach {
+  background: var(--peach-bg);
+  color: var(--peach-deep);
+  box-shadow: inset 0 0 0 2px var(--border);
+}
+
+.pool-info {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: rgba(255,255,255,0.88);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-link-btn {
+  border: none;
+  box-shadow: none;
+  background: var(--peach-soft);
+  color: var(--peach-deep);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1.5px solid var(--peach-accent);
+}
+
+/* ==================== UNIT 1 WORKSPACE ==================== */
+.quiz-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 14px;
+}
+
+.sentence-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.panel-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.q-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  border: 2px solid var(--border);
+  background: var(--peach-bg);
+  color: var(--peach-deep);
+}
+.q-tag.sky { background: var(--sky-bg); color: var(--sky-deep); }
+.q-tag.mint { background: var(--mint-bg); color: var(--mint-deep); }
+.q-tag.lav { background: var(--lav-bg); color: var(--lav-deep); }
+
+.sentence-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 36px;
+  line-height: 1.5;
+  padding: 8px 4px;
+}
+
+.sentence-body .zy-line {
+  row-gap: 18px;
+  column-gap: 4px;
+}
+
+/* Inline blank slot inside sentence */
+.s-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55em;
+  height: 1.48em;
+  padding: 0 0.16em;
+  margin: 0 3px;
+  border-radius: 14px;
+  border: 2.5px dashed #A58B78;
+  background: #FFFDF7;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s, border-color 0.15s, background-color 0.15s;
+  vertical-align: middle;
+}
+
+.s-blank .b-num {
+  position: absolute;
+  top: -10px;
+  left: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--border);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 2;
+}
+
+.s-blank.active {
+  border-style: solid;
+  border-color: #D48D00;
+  background: var(--butter-bg);
+  box-shadow: 0 0 0 4px rgba(242, 186, 38, 0.35);
+  transform: scale(1.06);
+  z-index: 3;
+}
+.s-blank.active .b-num {
+  background: #D48D00;
+}
+
+.s-blank.ok {
+  border-style: solid;
+  border-color: var(--mint-accent);
+  background: var(--mint-soft);
+}
+.s-blank.ok .b-num { background: var(--mint-accent); }
+
+.s-blank.wrong {
+  border-style: solid;
+  border-color: var(--peach-accent);
+  background: var(--peach-soft);
+}
+.s-blank.wrong .b-num { background: var(--peach-accent); }
+
+.s-blank .q-mark {
+  color: #B49F8F;
+  font-size: 0.72em;
+  font-weight: 900;
+}
+
+.s-blank.mode-zy {
+  padding-right: 0.28em;
+  min-width: 1.9em;
+}
+.s-blank.mode-zy .zy-qbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.65em;
+  height: 1.15em;
+  margin-left: 0.14em;
+  border: 2px dashed #4DA3E0;
+  border-radius: 8px;
+  background: var(--sky-soft);
+  color: var(--sky-accent);
+  font-size: 0.48em;
+  font-weight: 900;
+}
+
+.s-blank .zy-solved-hz {
+  font-family: var(--font-zh);
+  font-weight: 800;
+  font-size: 0.94em;
+  color: var(--mint-deep);
+}
+.s-blank.wrong .zy-solved-hz { color: var(--peach-deep); }
+
+.blank-dots-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 2px dashed #E4D7C5;
+  flex-shrink: 0;
+}
+
+.b-dot {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  padding: 0 8px;
+  border: 2px solid var(--border);
+  box-shadow: 0 2px 0 var(--shadow-color);
+  background: #fff;
+}
+.b-dot.active { background: var(--butter-bg); }
+.b-dot.ok { background: var(--mint-bg); color: var(--mint-deep); }
+.b-dot.wrong { background: var(--peach-bg); color: var(--peach-deep); }
+
+/* ==================== ANSWER PAD ==================== */
+.answer-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  min-height: 0;
+  background: #FFFDF8;
+}
+
+.clue-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--butter-soft);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.clue-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.clue-type-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border: 1.5px solid var(--border);
+  width: fit-content;
+}
+.clue-type-tag.hz { background: var(--peach-bg); color: var(--peach-deep); }
+.clue-type-tag.zy { background: var(--sky-bg); color: var(--sky-deep); }
+
+.clue-target-box {
+  min-width: 78px;
+  min-height: 76px;
+  background: #fff;
+  border: 2.5px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  box-shadow: 0 3px 0 rgba(74,62,54,0.2);
+}
+
+.clue-target-hz {
+  font-family: var(--font-zh);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.options-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  border: 2.5px solid var(--border);
+  box-shadow: 0 4px 0 var(--shadow-color);
+  background: #fff;
+  padding: 10px;
+  min-height: 82px;
+  position: relative;
+}
+.opt-btn:hover:not(:disabled) { background: #FFFBF0; }
+.opt-btn .opt-hz {
+  font-family: var(--font-zh);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+}
+.opt-btn.opt-correct {
+  background: var(--mint-bg) !important;
+  color: var(--mint-deep);
+  border-color: var(--mint-deep);
+  box-shadow: 0 4px 0 var(--mint-deep);
+  animation: popGood 0.35s ease;
+}
+.opt-btn.opt-wrong {
+  background: var(--peach-bg) !important;
+  color: var(--peach-deep);
+  border-color: var(--peach-deep);
+  box-shadow: 0 4px 0 var(--peach-deep);
+  animation: shakeWrong 0.32s ease;
+}
+
+@keyframes popGood {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.stamp-mark {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+/* ==================== HANDWRITING CANVAS ==================== */
+.write-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+}
+
+.canvas-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.pad-wrap {
+  position: relative;
+  border: 3px solid var(--border);
+  border-radius: 20px;
+  background: #FFFDF9;
+  box-shadow: 0 4px 0 var(--shadow-color);
+  overflow: hidden;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.pad-wrap.tianzige {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+}
+.pad-wrap.tianzige.sm {
+  width: 196px;
+  height: 196px;
+}
+
+.pad-wrap.zy-pad {
+  width: 190px;
+  height: 248px;
+}
+
+.pad-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pad-badge-label {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #9C8A7A;
+  pointer-events: none;
+  background: rgba(255,253,249,0.85);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.pad-reveal-ans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 2.5px solid var(--mint-deep);
+  background: var(--mint-soft);
+  box-shadow: 0 3px 0 var(--mint-deep);
+  gap: 4px;
+}
+.pad-reveal-ans .ans-lbl {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--mint-deep);
+}
+.pad-reveal-ans .ans-hz {
+  font-family: var(--font-zh);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.pad-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  padding: 8px 15px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  border-radius: 14px;
+  background: #fff;
+}
+.tool-btn.primary { background: var(--butter-bg); color: var(--butter-deep); }
+.tool-btn.good { background: var(--mint-bg); color: var(--mint-deep); border-color: var(--mint-deep); box-shadow: 0 3px 0 var(--mint-deep); }
+.tool-btn.retry { background: var(--peach-bg); color: var(--peach-deep); border-color: var(--peach-deep); box-shadow: 0 3px 0 var(--peach-deep); }
+.tool-btn.sky { background: var(--sky-bg); color: var(--sky-deep); }
+
+.next-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px dashed #E4D7C5;
+  flex-shrink: 0;
+}
+
+.feedback-msg {
+  font-size: 0.96rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.feedback-msg.ok { color: var(--mint-deep); }
+.feedback-msg.wrong { color: var(--peach-deep); }
+
+.btn-next-big {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 900;
+  background: var(--mint-bg);
+  color: var(--mint-deep);
+  border-radius: 16px;
+}
+.btn-next-big.amber {
+  background: var(--butter-bg);
+  color: var(--butter-deep);
+}
+
+/* ==================== UNIT 2: SENTENCE PATTERNS ==================== */
+.u2-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.u2-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.u2-tab {
+  padding: 7px 14px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  border-radius: 14px;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.u2-tab.active {
+  background: var(--butter-bg);
+}
+.u2-tab.done {
+  background: var(--mint-soft);
+  border-color: var(--mint-deep);
+}
+
+.u2-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  overflow-y: auto;
+  gap: 12px;
+}
+
+.u2-example-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--butter-soft);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 10px 16px;
+  font-size: 28px;
+}
+
+.u2-built-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #FFFDF9;
+  border: 2.5px dashed #C7B7A5;
+  border-radius: 20px;
+  padding: 14px 16px;
+  font-size: 32px;
+  min-height: 92px;
+}
+
+.u2-slot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  min-height: 62px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 2.5px solid var(--border);
+  box-shadow: 0 3px 0 var(--shadow-color);
+  font-size: 28px;
+  font-weight: 800;
+  position: relative;
+}
+.u2-slot-btn .sl-lbl {
+  position: absolute;
+  top: -11px;
+  left: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  background: var(--border);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.u2-slot-btn.peach { background: var(--peach-soft); }
+.u2-slot-btn.mint { background: var(--mint-soft); }
+.u2-slot-btn.sky { background: var(--sky-soft); }
+.u2-slot-btn.butter { background: var(--butter-soft); }
+.u2-slot-btn.lavender { background: var(--lav-soft); }
+.u2-slot-btn.focused {
+  box-shadow: 0 0 0 4px rgba(242,186,38,0.45), 0 3px 0 var(--shadow-color);
+  transform: scale(1.04);
+}
+
+.u2-choices-tray {
+  background: #F9F5EE;
+  border: 2px solid #D9CBB8;
+  border-radius: 20px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.word-chip {
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: 2.5px solid var(--border);
+  box-shadow: 0 3px 0 var(--shadow-color);
+  background: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+}
+.word-chip.selected {
+  background: var(--butter-bg);
+}
+.word-chip.dimmed {
+  opacity: 0.48;
+}
+
+/* Authentic vertical RTL sentence worksheet grid */
+.u2-vertical-scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 6px;
+}
+
+.v-sheet-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #FFFDF9;
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  padding: 10px;
+  gap: 8px;
+  box-shadow: 0 4px 0 var(--shadow-color);
+  flex: 1;
+  max-width: 780px;
+}
+
+.v-row-grid {
+  display: flex;
+  flex-direction: row-reverse; /* authentic RTL order matching Taiwan worksheet */
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 220px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.v-col-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid #B6A492;
+  border-radius: 14px;
+  background: #FFFFFF;
+  min-width: 96px;
+  flex: 1;
+  max-width: 140px;
+  overflow: hidden;
+  position: relative;
+}
+
+.v-col-head {
+  width: 100%;
+  background: #F4ECE0;
+  border-bottom: 1.5px solid #D8C9B6;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  padding: 4px 4px;
+}
+.v-col-cell.is-fixed {
+  max-width: 72px;
+  min-width: 58px;
+  background: #FFF9E6;
+  justify-content: center;
+  font-size: 28px;
+  padding: 8px 4px;
+}
+.v-col-cell.is-punct {
+  max-width: 44px;
+  min-width: 36px;
+  background: #FFF9E6;
+  justify-content: flex-end;
+  font-size: 32px;
+  padding: 8px 2px 16px;
+}
+
+.v-canvas-box {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 185px;
+  touch-action: none;
+}
+.v-canvas-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.v-hint-watermark {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #C3B3A1;
+  pointer-events: none;
+}
+
+/* ==================== UNIT 3: IDIOMS ==================== */
+.idiom-box-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+
+.idiom-char-card {
+  width: 96px;
+  height: 102px;
+  border-radius: 20px;
+  border: 2.5px solid var(--border);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  box-shadow: 0 3px 0 var(--shadow-color);
+  position: relative;
+}
+.idiom-char-card.blank {
+  border-style: dashed;
+  border-color: #A58B78;
+  background: #FFFDF7;
+  cursor: pointer;
+}
+.idiom-char-card.blank.active {
+  border-style: solid;
+  border-color: #D48D00;
+  background: var(--butter-bg);
+  box-shadow: 0 0 0 4px rgba(242,186,38,0.38), 0 3px 0 var(--shadow-color);
+  transform: scale(1.05);
+}
+.idiom-char-card.blank.ok {
+  border-style: solid;
+  border-color: var(--mint-accent);
+  background: var(--mint-soft);
+  color: var(--mint-deep);
+}
+.idiom-char-card.blank.wrong {
+  border-style: solid;
+  border-color: var(--peach-accent);
+  background: var(--peach-soft);
+  color: var(--peach-deep);
+}
+
+.def-clue-card {
+  background: var(--sky-soft);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 26px;
+  line-height: 1.45;
+}
+
+.v6-stem-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-size: 30px;
+  line-height: 1.55;
+  padding: 8px 4px;
+}
+.v6-stem-card .zy-line {
+  row-gap: 14px;
+}
+
+.v6-opt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  padding: 10px 12px;
+  font-size: 29px;
+  border-radius: 20px;
+  background: #fff;
+  position: relative;
+}
+
+/* ==================== WRONG BOOK ==================== */
+.wrong-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.wrong-item-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wrong-snippet {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+  font-family: var(--font-zh);
+}
+
+.wrong-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==================== CELEBRATION / MODAL ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 42, 35, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  backdrop-filter: blur(2px);
+}
+
+.modal-card {
+  background: #FFFDF8;
+  border: 3px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 7px 0 var(--shadow-color);
+  padding: 24px 28px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: modalPop 0.25s ease-out;
+}
+@keyframes modalPop {
+  0% { transform: scale(0.88); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.stamp-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 3px solid var(--peach-accent);
+  color: var(--peach-deep);
+  background: var(--peach-soft);
+  font-size: 1.25rem;
+  font-weight: 900;
+  transform: rotate(-5deg);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  z-index: 120;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.toast.show { opacity: 1; }
+
+/* ==================== RESPONSIVE FOR PORTRAIT iPAD / SMALLER ==================== */
+@media (max-width: 900px) {
+  .unit-grid {
+    grid-template-columns: 1fr;
+  }
+  .quiz-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .sentence-body {
+    font-size: 30px;
+  }
+  .v6-stem-card {
+    font-size: 25px;
+  }
+  .wrong-list {
+    grid-template-columns: 1fr;
+  }
+  .hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pad-wrap.tianzige {
+    width: 210px;
+    height: 210px;
+  }
+  .idiom-char-card {
+    width: 78px;
+    height: 84px;
+    font-size: 38px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 901px) {
+  .sentence-body { font-size: 31px; }
+  .pad-wrap.tianzige { width: 210px; height: 210px; }
+  .pad-wrap.tianzige.sm { width: 175px; height: 175px; }
+  .pad-wrap.zy-pad { width: 165px; height: 214px; }
+  .opt-btn { min-height: 72px; }
+  .opt-btn .opt-hz { font-size: 40px; }
+  .v6-stem-card { font-size: 26px; }
+  .v6-opt-btn { min-height: 78px; font-size: 25px; }
+  .def-clue-card { font-size: 22px; }
+  .idiom-char-card { width: 82px; height: 88px; font-size: 40px; }
+  .u2-example-bar { font-size: 24px; }
+  .u2-built-strip { font-size: 27px; min-height: 78px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP BAR ==================== -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button id="btnHome" class="btn-nav hidden" onclick="goHome()">← 首頁</button>
+    <div class="brand-chip" id="topBrand">
+      <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="19" r="14" fill="#FFE8A3" stroke="#4A3E36" stroke-width="2.5"/>
+        <circle cx="11" cy="10" r="5" fill="#FFE8A3" stroke="#4A3E36" stroke-width="2.5"/>
+        <circle cx="25" cy="10" r="5" fill="#FFE8A3" stroke="#4A3E36" stroke-width="2.5"/>
+        <circle cx="13" cy="18" r="1.9" fill="#4A3E36"/>
+        <circle cx="23" cy="18" r="1.9" fill="#4A3E36"/>
+        <ellipse cx="10.5" cy="21.5" rx="2.6" ry="1.6" fill="#FFB8A8"/>
+        <ellipse cx="25.5" cy="21.5" rx="2.6" ry="1.6" fill="#FFB8A8"/>
+        <path d="M15.5 22.5 Q18 25 20.5 22.5" fill="none" stroke="#4A3E36" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span id="topTitle">一上國語期末考複習樂園</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="star-pill" id="starPill">⭐ <span id="starCount">0</span></span>
+    <button class="btn-nav wrong-btn" id="btnTopWrong" onclick="openWrongBook()">
+      📒 錯題本 <span class="badge-count" id="wrongBadge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== MAIN STAGE ==================== -->
+<main class="stage">
+
+  <!-- ========== HOME VIEW ========== -->
+  <section id="viewHome" class="home-wrap">
+    <div class="hero-banner">
+      <div class="hero-left">
+        <svg width="74" height="74" viewBox="0 0 80 80" aria-hidden="true" style="flex-shrink:0">
+          <circle cx="40" cy="43" r="28" fill="#FFF3C9" stroke="#4A3E36" stroke-width="3.5"/>
+          <path d="M17 30 L12 12 L29 21 Z" fill="#FFD1A6" stroke="#4A3E36" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M63 30 L68 12 L51 21 Z" fill="#FFD1A6" stroke="#4A3E36" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="30" cy="42" r="3.6" fill="#4A3E36"/>
+          <circle cx="50" cy="42" r="3.6" fill="#4A3E36"/>
+          <circle cx="31.3" cy="40.7" r="1.2" fill="#FFFFFF"/>
+          <circle cx="51.3" cy="40.7" r="1.2" fill="#FFFFFF"/>
+          <ellipse cx="23" cy="48" rx="5.5" ry="3.2" fill="#FFB8A8"/>
+          <ellipse cx="57" cy="48" rx="5.5" ry="3.2" fill="#FFB8A8"/>
+          <ellipse cx="40" cy="46.5" rx="3.4" ry="2.4" fill="#4A3E36"/>
+          <path d="M35 51.5 Q40 56.5 45 51.5" fill="none" stroke="#4A3E36" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M62 20 L65 13 L68 20 L75 23 L68 26 L65 33 L62 26 L55 23 Z" fill="#FFE066" stroke="#4A3E36" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1 class="hero-title">期末考國語複習小基地</h1>
+          <p class="hero-sub">選一個關卡開始挑戰，每題都不重複，一起集滿星星貼紙吧！</p>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="mini-stat">
+          <div class="num" id="homeStars" style="color:#C98B00">0</div>
+          <div class="lbl">星星貼紙</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num" id="homeU1Done" style="color:#B5432F">0/15</div>
+          <div class="lbl">卷一~三進度</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num" id="homeU2Done" style="color:#226B4D">0/5</div>
+          <div class="lbl">句型打卡</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num" id="homeU3Done" style="color:#1F5B88">0/24</div>
+          <div class="lbl">成語水池</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-grid">
+      <!-- Unit 1 -->
+      <div class="unit-card u1" role="button" tabindex="0" onclick="openUnit1()">
+        <div class="unit-icon-row">
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="6" y="6" width="36" height="36" rx="10" fill="#FFFFFF" stroke="#4A3E36" stroke-width="3"/>
+            <line x1="24" y1="6" x2="24" y2="42" stroke="#F47C63" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="6" y1="24" x2="42" y2="24" stroke="#F47C63" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="24" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="#4A3E36">字</text>
+          </svg>
+          <span class="unit-pill">複習卷 (一)(二)(三)</span>
+        </div>
+        <h2 class="unit-title">國字與注音</h2>
+        <p class="unit-desc">完整 15 大題（75 格）！可單練一卷或三卷混考 5/10/15 題，還有「原卷／反向／雙向混考」與「點選／手寫」雙模式。</p>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="barU1" style="width:0%"></div></div>
+        <div class="unit-footer">
+          <span id="txtU1">混考水池 0 / 15</span>
+          <span>開始 ▶</span>
+        </div>
+      </div>
+
+      <!-- Unit 2 -->
+      <div class="unit-card u2" role="button" tabindex="0" onclick="openUnit2()">
+        <div class="unit-icon-row">
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="6" y="22" width="18" height="18" rx="5" fill="#FFF1A8" stroke="#4A3E36" stroke-width="3"/>
+            <rect x="24" y="22" width="18" height="18" rx="5" fill="#FFDCD4" stroke="#4A3E36" stroke-width="3"/>
+            <rect x="15" y="7" width="18" height="18" rx="5" fill="#FFFFFF" stroke="#4A3E36" stroke-width="3"/>
+            <circle cx="24" cy="16" r="3" fill="#42AE7E"/>
+          </svg>
+          <span class="unit-pill">複習卷 (四)</span>
+        </div>
+        <h2 class="unit-title">照樣寫句子</h2>
+        <p class="unit-desc">5 大經典句型！先玩「詞語積木拼句」抓結構，也能切換成原卷「直式手寫格」拿筆練習造新句。</p>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="barU2" style="width:0%"></div></div>
+        <div class="unit-footer">
+          <span id="txtU2">已完成 0 / 5 句型</span>
+          <span>開始 ▶</span>
+        </div>
+      </div>
+
+      <!-- Unit 3 -->
+      <div class="unit-card u3" role="button" tabindex="0" onclick="openUnit3()">
+        <div class="unit-icon-row">
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M9 12 C9 9 13 7 20 10 L24 12 L28 10 C35 7 39 9 39 12 L39 36 C39 39 34 38 24 41 C14 38 9 39 9 36 Z" fill="#FFFFFF" stroke="#4A3E36" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="24" y1="12" x2="24" y2="41" stroke="#4A3E36" stroke-width="2.5"/>
+            <circle cx="16.5" cy="23" r="3" fill="#4DA3E0"/>
+            <path d="M29 20 L35 20 M29 26 L35 26" stroke="#F47C63" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <span class="unit-pill">複習卷 (五)(六)</span>
+        </div>
+        <h2 class="unit-title">成語挑戰</h2>
+        <p class="unit-desc">第一～六課 12 個成語！可分考填空或情境選擇，也能五＋六混考（每回 6 題，同回不重複成語）。</p>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="barU3" style="width:0%"></div></div>
+        <div class="unit-footer">
+          <span id="txtU3">混考水池 0 / 24</span>
+          <span>開始 ▶</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-bottom-row">
+      <button class="btn-wrong-banner" onclick="openWrongBook()">
+        📒 打開錯題本重練
+        <span class="badge-count" id="homeWrongBadge">0</span>
+      </button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:0.84rem;color:var(--ink-soft);font-weight:700;">進度會自動儲存在這台 iPad 裡</span>
+        <button class="btn-reset-quiet" onclick="askResetAll()">↺ 重置全部進度</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== UNIT 1 VIEW (國字與注音 15題) ========== -->
+  <section id="viewU1" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+    <div class="control-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="pill-group" id="u1ScopeGroup">
+          <button class="pill-btn" data-val="s1" onclick="u1SetScope('s1')">卷(一)</button>
+          <button class="pill-btn" data-val="s2" onclick="u1SetScope('s2')">卷(二)</button>
+          <button class="pill-btn" data-val="s3" onclick="u1SetScope('s3')">卷(三)</button>
+          <button class="pill-btn" data-val="all" onclick="u1SetScope('all')">三卷混考</button>
+        </div>
+        <div class="pill-group" id="u1SizeGroup">
+          <button class="pill-btn" data-val="5" onclick="u1SetSize(5)">5題</button>
+          <button class="pill-btn" data-val="10" onclick="u1SetSize(10)">10題</button>
+          <button class="pill-btn" data-val="15" onclick="u1SetSize(15)">15題</button>
+        </div>
+        <div class="pill-group" id="u1DirGroup">
+          <button class="pill-btn" data-val="orig" onclick="u1SetDir('orig')">原卷方向</button>
+          <button class="pill-btn" data-val="rev" onclick="u1SetDir('rev')">反向考題</button>
+          <button class="pill-btn" data-val="mix" onclick="u1SetDir('mix')">雙向混考</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="pill-group" id="u1ModeGroup">
+          <button class="pill-btn" data-val="choice" onclick="u1SetMode('choice')">點選快刷</button>
+          <button class="pill-btn" data-val="write" onclick="u1SetMode('write')">手寫練字</button>
+        </div>
+        <span class="pool-info">
+          <span id="u1PoolText">水池 0/15</span>
+          <button class="mini-link-btn" onclick="u1ResetPool()">洗牌重來</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="quiz-grid">
+      <!-- Left: Full Sentence Card -->
+      <div class="card sentence-panel">
+        <div class="panel-header-row">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="q-tag" id="u1SheetTag">卷(一) 第 1 題</span>
+            <span class="q-tag sky" id="u1RoundProgress">回合 1 / 5</span>
+          </div>
+          <span style="font-size:0.86rem;font-weight:800;color:var(--ink-soft);" id="u1BlankCountLabel">共 7 格</span>
+        </div>
+        <div class="sentence-body" id="u1SentenceBody"></div>
+        <div class="blank-dots-strip" id="u1DotsStrip"></div>
+      </div>
+
+      <!-- Right: Answer Pad -->
+      <div class="card answer-panel">
+        <div class="clue-banner" id="u1ClueBanner"></div>
+        <div id="u1ChoiceArea" class="options-2x2"></div>
+        <div id="u1WriteArea" class="write-stage hidden"></div>
+        <div class="next-strip">
+          <div class="feedback-msg" id="u1Feedback">點選下方答案開始作答</div>
+          <button class="btn-next-big hidden" id="u1NextBtn" onclick="u1NextAction()">下一格 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== UNIT 2 VIEW (照樣寫句子 5題) ========== -->
+  <section id="viewU2" class="hidden u2-wrap">
+    <div class="control-bar">
+      <div class="u2-tabs" id="u2Tabs"></div>
+      <div class="pill-group" id="u2ModeGroup">
+        <button class="pill-btn active-mint" data-val="blocks" onclick="u2SetMode('blocks')">🧩 積木拼句</button>
+        <button class="pill-btn" data-val="vertical" onclick="u2SetMode('vertical')">✍️ 直式手寫格</button>
+      </div>
+    </div>
+
+    <div class="card u2-card" id="u2Card"></div>
+  </section>
+
+  <!-- ========== UNIT 3 VIEW (成語挑戰 卷五/卷六) ========== -->
+  <section id="viewU3" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+    <div class="control-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="pill-group" id="u3ScopeGroup">
+          <button class="pill-btn" data-val="v5" onclick="u3SetScope('v5')">卷(五) 填空解釋</button>
+          <button class="pill-btn" data-val="v6" onclick="u3SetScope('v6')">卷(六) 情境選擇</button>
+          <button class="pill-btn" data-val="mix" onclick="u3SetScope('mix')">五＋六 混考</button>
+        </div>
+        <div class="pill-group" id="u3ModeGroup">
+          <button class="pill-btn" data-val="choice" onclick="u3SetMode('choice')">點選快刷</button>
+          <button class="pill-btn" data-val="write" onclick="u3SetMode('write')">手寫練字</button>
+        </div>
+      </div>
+      <span class="pool-info">
+        <span id="u3PoolText">水池 0/24</span>
+        <button class="mini-link-btn" onclick="u3ResetPool()">洗牌重來</button>
+      </span>
+    </div>
+
+    <div class="quiz-grid" id="u3Workspace">
+      <!-- Left: Prompt / Idiom / Scenario -->
+      <div class="card sentence-panel" id="u3LeftPanel"></div>
+      <!-- Right: Answer Pad -->
+      <div class="card answer-panel" id="u3RightPanel"></div>
+    </div>
+  </section>
+
+  <!-- ========== WRONG BOOK VIEW ========== -->
+  <section id="viewWrong" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:10px;">
+    <div class="control-bar">
+      <div class="pill-group" id="wrongFilterGroup">
+        <button class="pill-btn active" data-val="all" onclick="setWrongFilter('all')">全部錯題</button>
+        <button class="pill-btn" data-val="u1" onclick="setWrongFilter('u1')">國字與注音</button>
+        <button class="pill-btn" data-val="u3" onclick="setWrongFilter('u3')">成語挑戰</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="tool-btn good" id="btnPracticeAllWrong" onclick="startWrongPracticeAll()">▶ 一次重練全部錯題</button>
+        <button class="btn-reset-quiet" onclick="askClearWrong()">清空錯題本</button>
+      </div>
+    </div>
+    <div id="wrongListWrap" style="flex:1;overflow-y:auto;padding-right:4px;"></div>
+  </section>
+
+</main>
+
+<!-- ==================== MODAL ==================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="onModalBackdrop(event)">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ==================== EMBEDDED DATA ====================
+const DATA = {"unit1": [{"id": "s1_q1", "sheet": "s1", "sheetLabel": "卷(一)", "qnum": 1, "blankCount": 7, "tokens": [{"c": "星", "z": "ㄒㄧㄥ"}, {"c": "期", "z": "ㄑㄧˊ"}, {"c": "二", "z": "ㄦˋ"}, {"c": "早", "z": "ㄗㄠˇ"}, {"c": "上", "z": "˙ㄕㄤ"}, {"t": "，"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "左", "z": "ㄗㄨㄛˇ"}, {"b": 1, "c": "手", "z": "ㄕㄡˇ", "orig": "hz", "ohz": ["手", "毛", "牛", "半"], "ozy": ["ㄕㄡˇ", "ㄙㄡˇ", "ㄕㄡˋ", "ㄕㄛˇ"]}, {"c": "拍", "z": "ㄆㄞ"}, {"c": "球", "z": "ㄑㄧㄡˊ"}, {"t": "，"}, {"b": 2, "c": "右", "z": "ㄧㄡˋ", "orig": "hz", "ohz": ["右", "石", "左", "口"], "ozy": ["ㄧㄡˋ", "ㄧㄡˇ", "ㄧㄠˋ", "ㄡˋ"]}, {"c": "手", "z": "ㄕㄡˇ"}, {"b": 3, "c": "向", "z": "ㄒㄧㄤˋ", "orig": "hz", "ohz": ["向", "問", "同", "肉"], "ozy": ["ㄒㄧㄤˋ", "ㄒㄧㄤˇ", "ㄑㄧㄤˋ", "ㄒㄧㄢˋ"]}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"b": 4, "c": "朋", "z": "ㄆㄥˊ", "orig": "hz", "ohz": ["朋", "明", "用", "月"], "ozy": ["ㄆㄥˊ", "ㄆㄣˊ", "ㄈㄥˊ", "ㄅㄥˊ"]}, {"c": "友", "z": "ㄧㄡˇ"}, {"c": "打", "z": "ㄉㄚˇ"}, {"c": "招", "z": "ㄓㄠ"}, {"c": "呼", "z": "˙ㄏㄨ"}, {"t": "，"}, {"c": "大", "z": "ㄉㄚˋ"}, {"c": "家", "z": "ㄐㄧㄚ"}, {"b": 5, "c": "一", "z": "ㄧˋ", "orig": "hz", "ohz": ["一", "二", "十", "入"], "ozy": ["ㄧˋ", "ㄧˇ", "ㄨˋ", "ㄩˋ"]}, {"b": 6, "c": "起", "z": "ㄑㄧˇ", "orig": "hz", "ohz": ["起", "走", "趕", "超"], "ozy": ["ㄑㄧˇ", "ㄑㄧˊ", "ㄐㄧˇ", "ㄘˇ"]}, {"b": 7, "c": "玩", "z": "ㄨㄢˊ", "orig": "hz", "ohz": ["玩", "元", "王", "天"], "ozy": ["ㄨㄢˊ", "ㄨㄢˇ", "ㄩㄢˊ", "ㄨㄤˊ"]}, {"t": "。"}]}, {"id": "s1_q2", "sheet": "s1", "sheetLabel": "卷(一)", "qnum": 2, "blankCount": 5, "tokens": [{"c": "上", "z": "ㄕㄤˋ"}, {"b": 1, "c": "課", "z": "ㄎㄜˋ", "orig": "hz", "ohz": ["課", "說", "話", "設"], "ozy": ["ㄎㄜˋ", "ㄍㄜˋ", "ㄎㄜˇ", "ㄊㄜˋ"]}, {"c": "時", "z": "ㄕˊ"}, {"t": "，"}, {"c": "老", "z": "ㄌㄠˇ"}, {"c": "師", "z": "ㄕ"}, {"c": "問", "z": "ㄨㄣˋ"}, {"t": "："}, {"t": "「"}, {"b": 2, "c": "誰", "z": "ㄕㄟˊ", "orig": "hz", "ohz": ["誰", "堆", "雞", "維"], "ozy": ["ㄕㄟˊ", "ㄕㄟˇ", "ㄙㄟˊ", "ㄕㄨㄟˇ"]}, {"b": 3, "c": "是", "z": "ㄕˋ", "orig": "hz", "ohz": ["是", "早", "星", "足"], "ozy": ["ㄕˋ", "ㄙˋ", "ㄕˇ", "ㄓˋ"]}, {"c": "今", "z": "ㄐㄧㄣ"}, {"c": "天", "z": "ㄊㄧㄢ"}, {"b": 4, "c": "的", "z": "˙ㄉㄜ", "orig": "hz", "ohz": ["的", "白", "勺", "自"], "ozy": ["˙ㄉㄜ", "ㄉㄜˊ", "˙ㄊㄜ", "˙ㄌㄜ"]}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "幫", "z": "ㄅㄤ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"t": "？"}, {"t": "」"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "舉", "z": "ㄐㄩˇ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"t": "："}, {"t": "「"}, {"b": 5, "c": "我", "z": "ㄨㄛˇ", "orig": "hz", "ohz": ["我", "找", "成", "代"], "ozy": ["ㄨㄛˇ", "ㄨㄛˋ", "ㄛˇ", "ㄨㄟˇ"]}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"c": "當", "z": "ㄉㄤ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "幫", "z": "ㄅㄤ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"t": "。"}, {"t": "」"}]}, {"id": "s1_q3", "sheet": "s1", "sheetLabel": "卷(一)", "qnum": 3, "blankCount": 6, "tokens": [{"b": 1, "c": "九", "z": "ㄐㄧㄡˇ", "orig": "hz", "ohz": ["九", "力", "丸", "刀"], "ozy": ["ㄐㄧㄡˇ", "ㄐㄧㄡˋ", "ㄑㄧㄡˇ", "ㄐㄧㄠˇ"]}, {"c": "月", "z": "ㄩㄝˋ"}, {"b": 2, "c": "七", "z": "ㄑㄧ", "orig": "hz", "ohz": ["七", "十", "土", "匕"], "ozy": ["ㄑㄧ", "ㄑㄧˊ", "ㄒㄧ", "ㄐㄧ"]}, {"c": "日", "z": "ㄖˋ"}, {"t": "，"}, {"b": 3, "c": "秋", "z": "ㄑㄧㄡ", "orig": "hz", "ohz": ["秋", "和", "禾", "愁"], "ozy": ["ㄑㄧㄡ", "ㄑㄧㄡˇ", "ㄐㄧㄡ", "ㄒㄧㄡ"]}, {"c": "高", "z": "ㄍㄠ"}, {"c": "氣", "z": "ㄑㄧˋ"}, {"c": "爽", "z": "ㄕㄨㄤˇ"}, {"t": "，"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "和", "z": "ㄏㄢˋ"}, {"c": "哥", "z": "ㄍㄜ"}, {"c": "哥", "z": "˙ㄍㄜ"}, {"b": 4, "c": "兩", "z": "ㄌㄧㄤˇ", "orig": "hz", "ohz": ["兩", "雨", "西", "內"], "ozy": ["ㄌㄧㄤˇ", "ㄋㄧㄤˇ", "ㄌㄧㄤˋ", "ㄌㄧㄢˇ"]}, {"c": "個", "z": "ㄍㄜˋ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"b": 5, "c": "走", "z": "ㄗㄡˇ", "orig": "hz", "ohz": ["走", "足", "去", "土"], "ozy": ["ㄗㄡˇ", "ㄓㄡˇ", "ㄗㄡˋ", "ㄗㄛˇ"]}, {"b": 6, "c": "到", "z": "ㄉㄠˋ", "orig": "hz", "ohz": ["到", "倒", "別", "致"], "ozy": ["ㄉㄠˋ", "ㄉㄠˇ", "ㄊㄠˋ", "ㄅㄠˋ"]}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "園", "z": "ㄩㄢˊ"}, {"t": "。"}]}, {"id": "s1_q4", "sheet": "s1", "sheetLabel": "卷(一)", "qnum": 4, "blankCount": 4, "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "樹", "z": "ㄕㄨˋ"}, {"b": 1, "c": "下", "z": "ㄒㄧㄚˋ", "orig": "hz", "ohz": ["下", "上", "不", "卜"], "ozy": ["ㄒㄧㄚˋ", "ㄒㄧㄚˇ", "ㄕㄚˋ", "ㄒㄧㄤˋ"]}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "一", "z": "ㄧˋ"}, {"b": 2, "c": "朵", "z": "ㄉㄨㄛˇ", "orig": "hz", "ohz": ["朵", "木", "几", "采"], "ozy": ["ㄉㄨㄛˇ", "ㄉㄨㄛˋ", "ㄊㄨㄛˇ", "ㄉㄛˇ"]}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "花", "z": "ㄏㄨㄚ"}, {"t": "，"}, {"c": "弟", "z": "ㄉㄧˋ"}, {"c": "弟", "z": "˙ㄉㄧ"}, {"b": 3, "c": "也", "z": "ㄧㄝˇ", "orig": "hz", "ohz": ["也", "他", "地", "池"], "ozy": ["ㄧㄝˇ", "ㄧㄝˋ", "ㄧˇ", "ㄟˇ"]}, {"c": "發", "z": "ㄈㄚ"}, {"c": "現", "z": "ㄒㄧㄢˋ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"c": "許", "z": "ㄒㄩˇ"}, {"b": 4, "c": "多", "z": "ㄉㄨㄛ", "orig": "hz", "ohz": ["多", "夕", "外", "夢"], "ozy": ["ㄉㄨㄛ", "ㄉㄨㄛˇ", "ㄊㄨㄛ", "ㄉㄛ"]}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "蟲", "z": "ㄔㄨㄥˊ"}, {"t": "。"}]}, {"id": "s1_q5", "sheet": "s1", "sheetLabel": "卷(一)", "qnum": 5, "blankCount": 3, "tokens": [{"c": "我", "z": "ㄨㄛˇ"}, {"c": "們", "z": "˙ㄇㄣ"}, {"c": "走", "z": "ㄗㄡˇ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "池", "z": "ㄔˊ"}, {"c": "塘", "z": "ㄊㄤˊ"}, {"c": "邊", "z": "ㄅㄧㄢ"}, {"t": "，"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "見", "z": "ㄐㄧㄢˋ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "隻", "z": "ㄓ"}, {"c": "青", "z": "ㄑㄧㄥ"}, {"c": "蛙", "z": "ㄨㄚ"}, {"c": "從", "z": "ㄘㄨㄥˊ"}, {"c": "水", "z": "ㄕㄨㄟˇ"}, {"c": "裡", "z": "ㄌㄧˇ"}, {"c": "跳", "z": "ㄊㄧㄠˋ"}, {"c": "出", "z": "ㄔㄨ"}, {"c": "來", "z": "˙ㄌㄞ"}, {"t": "，"}, {"c": "岸", "z": "ㄢˋ"}, {"c": "邊", "z": "ㄅㄧㄢ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"b": 1, "c": "紅", "z": "ㄏㄨㄥˊ", "orig": "hz", "ohz": ["紅", "工", "江", "綠"], "ozy": ["ㄏㄨㄥˊ", "ㄏㄨㄣˊ", "ㄏㄨㄥˇ", "ㄍㄨㄥˊ"]}, {"c": "色", "z": "ㄙㄜˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"b": 2, "c": "花", "z": "ㄏㄨㄚ", "orig": "zy", "ohz": ["花", "草", "化", "菜"], "ozy": ["ㄏㄨㄚ", "ㄈㄚ", "ㄏㄨㄚˊ", "ㄏㄨㄚˋ"]}, {"t": "，"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "草", "z": "ㄘㄠˇ"}, {"c": "也", "z": "ㄧㄝˇ"}, {"b": 3, "c": "長", "z": "ㄓㄤˇ", "orig": "zy", "ohz": ["長", "良", "馬", "帳"], "ozy": ["ㄓㄤˇ", "ㄔㄤˊ", "ㄗㄤˇ", "ㄓㄤˋ"]}, {"c": "高", "z": "ㄍㄠ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"t": "。"}]}, {"id": "s2_q1", "sheet": "s2", "sheetLabel": "卷(二)", "qnum": 1, "blankCount": 6, "tokens": [{"c": "弟", "z": "ㄉㄧˋ"}, {"c": "弟", "z": "˙ㄉㄧ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"b": 1, "c": "個", "z": "ㄍㄜˋ", "orig": "hz", "ohz": ["個", "們", "他", "你"], "ozy": ["ㄍㄜˋ", "ㄍㄜˇ", "ㄎㄜˋ", "ㄍㄨㄛˋ"]}, {"b": 2, "c": "子", "z": "˙ㄗ", "orig": "hz", "ohz": ["子", "了", "字", "于"], "ozy": ["˙ㄗ", "ㄗˇ", "ㄗˋ", "ㄓˇ"]}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"t": "，"}, {"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}, {"b": 3, "c": "帶", "z": "ㄉㄞˋ", "orig": "hz", "ohz": ["帶", "常", "幫", "吊"], "ozy": ["ㄉㄞˋ", "ㄊㄞˋ", "ㄉㄞˇ", "ㄉㄚˋ"]}, {"c": "他", "z": "ㄊㄚ"}, {"c": "從", "z": "ㄘㄨㄥˊ"}, {"c": "家", "z": "ㄐㄧㄚ"}, {"b": 4, "c": "裡", "z": "ㄌㄧˇ", "orig": "hz", "ohz": ["裡", "黑", "果", "理"], "ozy": ["ㄌㄧˇ", "ㄋㄧˇ", "ㄌㄧˊ", "ㄌㄧˋ"]}, {"c": "出", "z": "ㄔㄨ"}, {"c": "來", "z": "˙ㄌㄞ"}, {"t": "，"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "園", "z": "ㄩㄢˊ"}, {"b": 5, "c": "找", "z": "ㄓㄠˇ", "orig": "hz", "ohz": ["找", "我", "划", "打"], "ozy": ["ㄓㄠˇ", "ㄗㄠˇ", "ㄓㄠˋ", "ㄔㄠˇ"]}, {"c": "青", "z": "ㄑㄧㄥ"}, {"b": 6, "c": "蛙", "z": "ㄨㄚ", "orig": "hz", "ohz": ["蛙", "娃", "掛", "蟲"], "ozy": ["ㄨㄚ", "ㄨㄚˊ", "ㄏㄨㄚ", "ㄨㄞ"]}, {"t": "。"}]}, {"id": "s2_q2", "sheet": "s2", "sheetLabel": "卷(二)", "qnum": 2, "blankCount": 6, "tokens": [{"b": 1, "c": "晚", "z": "ㄨㄢˇ", "orig": "hz", "ohz": ["晚", "明", "昨", "免"], "ozy": ["ㄨㄢˇ", "ㄨㄢˊ", "ㄩㄢˇ", "ㄨㄤˇ"]}, {"c": "上", "z": "ㄕㄤˋ"}, {"t": "，"}, {"c": "哥", "z": "ㄍㄜ"}, {"c": "哥", "z": "˙ㄍㄜ"}, {"b": 2, "c": "從", "z": "ㄘㄨㄥˊ", "orig": "hz", "ohz": ["從", "人", "眾", "徒"], "ozy": ["ㄘㄨㄥˊ", "ㄔㄨㄥˊ", "ㄗㄨㄥˊ", "ㄘㄨㄥ"]}, {"c": "書", "z": "ㄕㄨ"}, {"c": "包", "z": "ㄅㄠ"}, {"c": "裡", "z": "ㄌㄧˇ"}, {"c": "拿", "z": "ㄋㄚˊ"}, {"c": "出", "z": "ㄔㄨ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "本", "z": "ㄅㄣˇ"}, {"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"c": "書", "z": "ㄕㄨ"}, {"t": "，"}, {"c": "我", "z": "ㄨㄛˇ"}, {"b": 3, "c": "好", "z": "ㄏㄠˋ", "orig": "zy", "ohz": ["好", "子", "女", "媽"], "ozy": ["ㄏㄠˋ", "ㄏㄠˇ", "ㄏㄠˊ", "ㄎㄠˋ"]}, {"c": "奇", "z": "ㄑㄧˊ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "問", "z": "ㄨㄣˋ"}, {"t": "："}, {"t": "「"}, {"b": 4, "c": "這", "z": "ㄓㄜˋ", "orig": "hz", "ohz": ["這", "那", "送", "過"], "ozy": ["ㄓㄜˋ", "ㄓㄜˇ", "ㄗㄜˋ", "ㄔㄜˋ"]}, {"b": 5, "c": "是", "z": "ㄕˋ", "orig": "hz", "ohz": ["是", "足", "早", "星"], "ozy": ["ㄕˋ", "ㄙˋ", "ㄕˇ", "ㄉㄧˋ"]}, {"c": "什", "z": "ㄕㄣˊ"}, {"b": 6, "c": "麼", "z": "˙ㄇㄜ", "orig": "hz", "ohz": ["麼", "麻", "磨", "廣"], "ozy": ["˙ㄇㄜ", "ㄇㄛˊ", "ㄇㄜˇ", "ㄇㄚˊ"]}, {"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"t": "？"}, {"t": "」"}]}, {"id": "s2_q3", "sheet": "s2", "sheetLabel": "卷(二)", "qnum": 3, "blankCount": 4, "tokens": [{"b": 1, "c": "那", "z": "ㄋㄚˋ", "orig": "hz", "ohz": ["那", "哪", "這", "都"], "ozy": ["ㄋㄚˋ", "ㄋㄚˇ", "ㄌㄚˋ", "ㄉㄚˋ"]}, {"c": "是", "z": "ㄕˋ"}, {"c": "我", "z": "ㄨㄛˇ"}, {"b": 2, "c": "的", "z": "˙ㄉㄜ", "orig": "hz", "ohz": ["的", "白", "勺", "目"], "ozy": ["˙ㄉㄜ", "ㄉㄜˊ", "˙ㄅㄜ", "˙ㄍㄜ"]}, {"c": "彩", "z": "ㄘㄞˇ"}, {"c": "色", "z": "ㄙㄜˋ"}, {"c": "筆", "z": "ㄅㄧˇ"}, {"t": "，"}, {"c": "他", "z": "ㄊㄚ"}, {"c": "把", "z": "ㄅㄚˇ"}, {"c": "六", "z": "ㄌㄧㄡˋ"}, {"c": "枝", "z": "ㄓ"}, {"c": "筆", "z": "ㄅㄧˇ"}, {"b": 3, "c": "分", "z": "ㄈㄣ", "orig": "hz", "ohz": ["分", "八", "公", "刀"], "ozy": ["ㄈㄣ", "ㄈㄥ", "ㄈㄣˋ", "ㄏㄣ"]}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "份", "z": "ㄈㄣˋ"}, {"t": "，"}, {"c": "每", "z": "ㄇㄟˇ"}, {"b": 4, "c": "個", "z": "ㄍㄜˋ", "orig": "hz", "ohz": ["個", "們", "他", "件"], "ozy": ["ㄍㄜˋ", "ㄍㄜˇ", "ㄎㄜˋ", "ㄍㄨㄛˋ"]}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "拿", "z": "ㄋㄚˊ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "三", "z": "ㄙㄢ"}, {"c": "枝", "z": "ㄓ"}, {"t": "。"}]}, {"id": "s2_q4", "sheet": "s2", "sheetLabel": "卷(二)", "qnum": 4, "blankCount": 5, "tokens": [{"c": "爸", "z": "ㄅㄚˋ"}, {"c": "爸", "z": "˙ㄅㄚ"}, {"b": 1, "c": "拉", "z": "ㄌㄚ", "orig": "hz", "ohz": ["拉", "立", "找", "拍"], "ozy": ["ㄌㄚ", "ㄋㄚ", "ㄌㄚˊ", "ㄌㄚˇ"]}, {"c": "著", "z": "˙ㄓㄜ"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"t": "，"}, {"c": "帶", "z": "ㄉㄞˋ"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "去", "z": "ㄑㄩˋ"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "高", "z": "ㄍㄠ"}, {"b": 2, "c": "山", "z": "ㄕㄢ", "orig": "hz", "ohz": ["山", "出", "巾", "小"], "ozy": ["ㄕㄢ", "ㄙㄢ", "ㄕㄢˇ", "ㄕㄤ"]}, {"c": "和", "z": "ㄏㄢˋ"}, {"c": "大", "z": "ㄉㄚˋ"}, {"b": 3, "c": "海", "z": "ㄏㄞˇ", "orig": "hz", "ohz": ["海", "每", "梅", "池"], "ozy": ["ㄏㄞˇ", "ㄏㄞˋ", "ㄎㄞˇ", "ㄏㄨㄞˇ"]}, {"t": "。"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"c": "海", "z": "ㄏㄞˇ"}, {"c": "邊", "z": "ㄅㄧㄢ"}, {"t": "，"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "們", "z": "˙ㄇㄣ"}, {"b": 4, "c": "比", "z": "ㄅㄧˇ", "orig": "hz", "ohz": ["比", "北", "此", "七"], "ozy": ["ㄅㄧˇ", "ㄆㄧˇ", "ㄅㄧˋ", "ㄉㄧˇ"]}, {"c": "誰", "z": "ㄕㄟˊ"}, {"c": "先", "z": "ㄒㄧㄢ"}, {"c": "找", "z": "ㄓㄠˇ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "色", "z": "ㄙㄜˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "石", "z": "ㄕˊ"}, {"b": 5, "c": "頭", "z": "˙ㄊㄡ", "orig": "zy", "ohz": ["頭", "豆", "預", "頂"], "ozy": ["˙ㄊㄡ", "ㄊㄡˊ", "ㄊㄡˇ", "˙ㄉㄡ"]}, {"t": "。"}]}, {"id": "s2_q5", "sheet": "s2", "sheetLabel": "卷(二)", "qnum": 5, "blankCount": 4, "tokens": [{"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"c": "中", "z": "ㄓㄨㄥ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "王", "z": "ㄨㄤˊ"}, {"c": "子", "z": "ㄗˇ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "城", "z": "ㄔㄥˊ"}, {"c": "堡", "z": "ㄅㄠˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"b": 1, "c": "主", "z": "ㄓㄨˇ", "orig": "zy", "ohz": ["主", "王", "玉", "住"], "ozy": ["ㄓㄨˇ", "ㄗㄨˇ", "ㄓㄨˋ", "ㄔㄨˇ"]}, {"c": "人", "z": "ㄖㄣˊ"}, {"t": "。"}, {"c": "他", "z": "ㄊㄚ"}, {"c": "問", "z": "ㄨㄣˋ"}, {"c": "我", "z": "ㄨㄛˇ"}, {"t": "："}, {"t": "「"}, {"c": "你", "z": "ㄋㄧˇ"}, {"c": "喜", "z": "ㄒㄧˇ"}, {"c": "歡", "z": "ㄏㄨㄢ"}, {"b": 2, "c": "什", "z": "ㄕㄣˊ", "orig": "zy", "ohz": ["什", "他", "你", "化"], "ozy": ["ㄕㄣˊ", "ㄕㄥˊ", "ㄙㄣˊ", "ㄕㄣˇ"]}, {"c": "麼", "z": "˙ㄇㄜ"}, {"t": "？"}, {"t": "」"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"t": "："}, {"t": "「"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"b": 3, "c": "和", "z": "ㄏㄢˋ", "orig": "zy", "ohz": ["和", "禾", "秋", "知"], "ozy": ["ㄏㄢˋ", "ㄏㄜˊ", "ㄏㄢˇ", "ㄏㄨㄢˋ"]}, {"c": "你", "z": "ㄋㄧˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"b": 4, "c": "看", "z": "ㄎㄢˋ", "orig": "zy", "ohz": ["看", "手", "目", "春"], "ozy": ["ㄎㄢˋ", "ㄎㄢˇ", "ㄏㄢˋ", "ㄎㄤˋ"]}, {"c": "書", "z": "ㄕㄨ"}, {"t": "。"}, {"t": "」"}]}, {"id": "s3_q1", "sheet": "s3", "sheetLabel": "卷(三)", "qnum": 1, "blankCount": 4, "tokens": [{"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}, {"c": "們", "z": "˙ㄇㄣ"}, {"b": 1, "c": "拍", "z": "ㄆㄞ", "orig": "hz", "ohz": ["拍", "怕", "白", "拉"], "ozy": ["ㄆㄞ", "ㄅㄞ", "ㄆㄞˊ", "ㄆㄞˇ"]}, {"c": "了", "z": "˙ㄌㄜ"}, {"b": 2, "c": "九", "z": "ㄐㄧㄡˇ", "orig": "hz", "ohz": ["九", "力", "七", "丸"], "ozy": ["ㄐㄧㄡˇ", "ㄐㄧㄡˋ", "ㄑㄧㄡˇ", "ㄐㄧㄠˇ"]}, {"c": "下", "z": "ㄒㄧㄚˋ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"t": "，"}, {"c": "再", "z": "ㄗㄞˋ"}, {"b": 3, "c": "向", "z": "ㄒㄧㄤˋ", "orig": "hz", "ohz": ["向", "問", "同", "白"], "ozy": ["ㄒㄧㄤˋ", "ㄒㄧㄤˇ", "ㄒㄧㄢˋ", "ㄑㄧㄤˋ"]}, {"c": "右", "z": "ㄧㄡˋ"}, {"c": "轉", "z": "ㄓㄨㄢˇ"}, {"t": "，"}, {"c": "大", "z": "ㄉㄚˋ"}, {"c": "家", "z": "ㄐㄧㄚ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "很", "z": "ㄏㄣˇ"}, {"b": 4, "c": "開", "z": "ㄎㄞ", "orig": "hz", "ohz": ["開", "關", "門", "問"], "ozy": ["ㄎㄞ", "ㄍㄞ", "ㄎㄞˊ", "ㄎㄨㄞ"]}, {"c": "心", "z": "ㄒㄧㄣ"}, {"t": "。"}]}, {"id": "s3_q2", "sheet": "s3", "sheetLabel": "卷(三)", "qnum": 2, "blankCount": 4, "tokens": [{"b": 1, "c": "早", "z": "ㄗㄠˇ", "orig": "hz", "ohz": ["早", "是", "日", "古"], "ozy": ["ㄗㄠˇ", "ㄓㄠˇ", "ㄗㄠˋ", "ㄘㄠˇ"]}, {"c": "上", "z": "ㄕㄤˋ"}, {"t": "，"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "推", "z": "ㄊㄨㄟ"}, {"c": "開", "z": "ㄎㄞ"}, {"b": 2, "c": "門", "z": "ㄇㄣˊ", "orig": "hz", "ohz": ["門", "開", "問", "間"], "ozy": ["ㄇㄣˊ", "ㄇㄥˊ", "ㄇㄣˇ", "ㄈㄣˊ"]}, {"t": "，"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "見", "z": "ㄐㄧㄢˋ"}, {"b": 3, "c": "那", "z": "ㄋㄚˋ", "orig": "hz", "ohz": ["那", "哪", "這", "都"], "ozy": ["ㄋㄚˋ", "ㄋㄚˇ", "ㄌㄚˋ", "ㄉㄨㄛˋ"]}, {"c": "隻", "z": "ㄓ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "狗", "z": "ㄍㄡˇ"}, {"c": "正", "z": "ㄓㄥˋ"}, {"c": "低", "z": "ㄉㄧ"}, {"c": "著", "z": "˙ㄓㄜ"}, {"b": 4, "c": "頭", "z": "ㄊㄡˊ", "orig": "hz", "ohz": ["頭", "豆", "項", "頂"], "ozy": ["ㄊㄡˊ", "˙ㄊㄡ", "ㄊㄡˇ", "ㄉㄡˊ"]}, {"c": "找", "z": "ㄓㄠˇ"}, {"c": "東", "z": "ㄉㄨㄥ"}, {"c": "西", "z": "˙ㄒㄧ"}, {"t": "。"}]}, {"id": "s3_q3", "sheet": "s3", "sheetLabel": "卷(三)", "qnum": 3, "blankCount": 8, "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"b": 1, "c": "路", "z": "ㄌㄨˋ", "orig": "hz", "ohz": ["路", "足", "各", "跑"], "ozy": ["ㄌㄨˋ", "ㄋㄨˋ", "ㄌㄨˇ", "ㄌㄡˋ"]}, {"c": "旁", "z": "ㄆㄤˊ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "八", "z": "ㄅㄚ"}, {"c": "朵", "z": "ㄉㄨㄛˇ"}, {"c": "紅", "z": "ㄏㄨㄥˊ"}, {"b": 2, "c": "花", "z": "ㄏㄨㄚ", "orig": "hz", "ohz": ["花", "草", "化", "菜"], "ozy": ["ㄏㄨㄚ", "ㄈㄚ", "ㄏㄨㄚˊ", "ㄏㄨㄚˋ"]}, {"c": "和", "z": "ㄏㄢˋ"}, {"b": 3, "c": "五", "z": "ㄨˇ", "orig": "hz", "ohz": ["五", "午", "丑", "正"], "ozy": ["ㄨˇ", "ㄨˋ", "ㄨˊ", "ㄋㄨˇ"]}, {"b": 4, "c": "朵", "z": "ㄉㄨㄛˇ", "orig": "hz", "ohz": ["朵", "木", "几", "來"], "ozy": ["ㄉㄨㄛˇ", "ㄉㄨㄛˋ", "ㄊㄨㄛˇ", "ㄉㄡˇ"]}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "花", "z": "ㄏㄨㄚ"}, {"t": "，"}, {"c": "妹", "z": "ㄇㄟˋ"}, {"c": "妹", "z": "˙ㄇㄟ"}, {"c": "坐", "z": "ㄗㄨㄛˋ"}, {"c": "在", "z": "ㄗㄞˋ"}, {"b": 5, "c": "秋", "z": "ㄑㄧㄡ", "orig": "hz", "ohz": ["秋", "和", "禾", "愁"], "ozy": ["ㄑㄧㄡ", "ㄑㄧㄡˇ", "ㄐㄧㄡ", "ㄒㄧㄡ"]}, {"c": "千", "z": "ㄑㄧㄢ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"t": "，"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "見", "z": "ㄐㄧㄢˋ"}, {"c": "高", "z": "ㄍㄠ"}, {"b": 6, "c": "高", "z": "ㄍㄠ", "orig": "hz", "ohz": ["高", "亮", "古", "亭"], "ozy": ["ㄍㄠ", "ㄍㄠˇ", "ㄎㄠ", "ㄉㄠ"]}, {"b": 7, "c": "的", "z": "˙ㄉㄜ", "orig": "hz", "ohz": ["的", "白", "勺", "自"], "ozy": ["˙ㄉㄜ", "ㄉㄜˊ", "˙ㄊㄜ", "˙ㄉㄧ"]}, {"c": "樹", "z": "ㄕㄨˋ"}, {"c": "下", "z": "ㄒㄧㄚˋ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "隻", "z": "ㄓ"}, {"b": 8, "c": "青", "z": "ㄑㄧㄥ", "orig": "hz", "ohz": ["青", "清", "晴", "請"], "ozy": ["ㄑㄧㄥ", "ㄑㄧㄣ", "ㄑㄧㄥˊ", "ㄐㄧㄥ"]}, {"c": "蛙", "z": "ㄨㄚ"}, {"t": "。"}]}, {"id": "s3_q4", "sheet": "s3", "sheetLabel": "卷(三)", "qnum": 4, "blankCount": 4, "tokens": [{"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}, {"b": 1, "c": "說", "z": "ㄕㄨㄛ", "orig": "hz", "ohz": ["說", "話", "課", "讀"], "ozy": ["ㄕㄨㄛ", "ㄙㄨㄛ", "ㄕㄨㄛˊ", "ㄕㄛ"]}, {"t": "："}, {"t": "「"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "朋", "z": "ㄆㄥˊ"}, {"c": "友", "z": "ㄧㄡˇ"}, {"b": 2, "c": "們", "z": "˙ㄇㄣ", "orig": "hz", "ohz": ["們", "門", "個", "他"], "ozy": ["˙ㄇㄣ", "ㄇㄣˊ", "ㄇㄥˊ", "ㄇㄣˇ"]}, {"t": "，"}, {"c": "你", "z": "ㄋㄧˇ"}, {"c": "們", "z": "˙ㄇㄣ"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"b": 3, "c": "在", "z": "ㄗㄞˋ", "orig": "hz", "ohz": ["在", "左", "右", "有"], "ozy": ["ㄗㄞˋ", "ㄗㄞˇ", "ㄓㄞˋ", "ㄘㄞˋ"]}, {"c": "外", "z": "ㄨㄞˋ"}, {"c": "面", "z": "ㄇㄧㄢˋ"}, {"c": "玩", "z": "ㄨㄢˊ"}, {"t": "，"}, {"b": 4, "c": "不", "z": "ㄅㄨˋ", "orig": "hz", "ohz": ["不", "下", "木", "卜"], "ozy": ["ㄅㄨˋ", "ㄅㄨˇ", "ㄆㄨˋ", "ㄉㄨˋ"]}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "跑", "z": "ㄆㄠˇ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "馬", "z": "ㄇㄚˇ"}, {"c": "路", "z": "ㄌㄨˋ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"t": "。"}, {"t": "」"}]}, {"id": "s3_q5", "sheet": "s3", "sheetLabel": "卷(三)", "qnum": 5, "blankCount": 5, "tokens": [{"c": "我", "z": "ㄨㄛˇ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "四", "z": "ㄙˋ"}, {"c": "顆", "z": "ㄎㄜ"}, {"b": 1, "c": "紅", "z": "ㄏㄨㄥˊ", "orig": "hz", "ohz": ["紅", "工", "江", "綠"], "ozy": ["ㄏㄨㄥˊ", "ㄏㄨㄣˊ", "ㄏㄨㄥˇ", "ㄍㄨㄥˊ"]}, {"c": "球", "z": "ㄑㄧㄡˊ"}, {"t": "，"}, {"c": "弟", "z": "ㄉㄧˋ"}, {"c": "弟", "z": "˙ㄉㄧ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "六", "z": "ㄌㄧㄡˋ"}, {"c": "顆", "z": "ㄎㄜ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "球", "z": "ㄑㄧㄡˊ"}, {"t": "，"}, {"c": "合", "z": "ㄏㄜˊ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"c": "來", "z": "˙ㄌㄞ"}, {"c": "是", "z": "ㄕˋ"}, {"b": 2, "c": "十", "z": "ㄕˊ", "orig": "hz", "ohz": ["十", "七", "土", "千"], "ozy": ["ㄕˊ", "ㄙˊ", "ㄕˇ", "ㄓˊ"]}, {"c": "顆", "z": "ㄎㄜ"}, {"c": "球", "z": "ㄑㄧㄡˊ"}, {"t": "。"}, {"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"t": "："}, {"t": "「"}, {"c": "啊", "z": "ㄚ"}, {"t": "！"}, {"c": "球", "z": "ㄑㄧㄡˊ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "找", "z": "ㄓㄠˇ"}, {"b": 3, "c": "到", "z": "ㄉㄠˋ", "orig": "zy", "ohz": ["到", "倒", "別", "刀"], "ozy": ["ㄉㄠˋ", "ㄉㄠˇ", "ㄊㄠˋ", "ㄅㄠˋ"]}, {"c": "了", "z": "˙ㄌㄜ"}, {"t": "，"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "們", "z": "˙ㄇㄣ"}, {"b": 4, "c": "又", "z": "ㄧㄡˋ", "orig": "zy", "ohz": ["又", "右", "叉", "文"], "ozy": ["ㄧㄡˋ", "ㄧㄡˇ", "ㄧㄠˋ", "ㄡˋ"]}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "一", "z": "ㄧˋ"}, {"b": 5, "c": "起", "z": "ㄑㄧˇ", "orig": "zy", "ohz": ["起", "走", "趕", "超"], "ozy": ["ㄑㄧˇ", "ㄑㄧˊ", "ㄐㄧˇ", "ㄘˇ"]}, {"c": "玩", "z": "ㄨㄢˊ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"t": "！"}, {"t": "」"}]}], "unit2": [{"id": "u2_1", "num": 1, "example": "蝴蝶真漂亮。", "patternDesc": "（誰／什麼）＋ 真 ＋（怎麼樣）", "exampleTokens": [{"c": "蝴", "z": "ㄏㄨˊ"}, {"c": "蝶", "z": "ㄉㄧㄝˊ"}, {"c": "真", "z": "ㄓㄣ"}, {"c": "漂", "z": "ㄆㄧㄠˋ"}, {"c": "亮", "z": "ㄌㄧㄤˋ"}, {"t": "。"}], "segments": [{"kind": "slot", "id": "s1", "label": "名詞", "hint": "蝴蝶", "color": "peach", "choices": [{"text": "小貓", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "貓", "z": "ㄇㄠ"}]}, {"text": "大樹", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "樹", "z": "ㄕㄨˋ"}]}, {"text": "蘋果", "tokens": [{"c": "蘋", "z": "ㄆㄧㄥˊ"}, {"c": "果", "z": "ㄍㄨㄛˇ"}]}, {"text": "花朵", "tokens": [{"c": "花", "z": "ㄏㄨㄚ"}, {"c": "朵", "z": "ㄉㄨㄛˇ"}]}, {"text": "星星", "tokens": [{"c": "星", "z": "ㄒㄧㄥ"}, {"c": "星", "z": "ㄒㄧㄥ"}]}, {"text": "小狗", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "狗", "z": "ㄍㄡˇ"}]}]}, {"kind": "fixed", "text": "真", "tokens": [{"c": "真", "z": "ㄓㄣ"}]}, {"kind": "slot", "id": "s2", "label": "形容詞", "hint": "漂亮", "color": "mint", "choices": [{"text": "可愛", "tokens": [{"c": "可", "z": "ㄎㄜˇ"}, {"c": "愛", "z": "ㄞˋ"}]}, {"text": "高大", "tokens": [{"c": "高", "z": "ㄍㄠ"}, {"c": "大", "z": "ㄉㄚˋ"}]}, {"text": "好吃", "tokens": [{"c": "好", "z": "ㄏㄠˇ"}, {"c": "吃", "z": "ㄔ"}]}, {"text": "開心", "tokens": [{"c": "開", "z": "ㄎㄞ"}, {"c": "心", "z": "ㄒㄧㄣ"}]}, {"text": "乾淨", "tokens": [{"c": "乾", "z": "ㄍㄢ"}, {"c": "淨", "z": "ㄐㄧㄥˋ"}]}, {"text": "溫暖", "tokens": [{"c": "溫", "z": "ㄨㄣ"}, {"c": "暖", "z": "ㄋㄨㄢˇ"}]}]}, {"kind": "punct", "text": "。"}], "verticalCells": [{"kind": "canvas", "label": "誰／什麼", "hint": "蝴蝶"}, {"kind": "fixed", "text": "真", "tokens": [{"c": "真", "z": "ㄓㄣ"}]}, {"kind": "canvas", "label": "怎麼樣", "hint": "漂亮"}, {"kind": "punct", "text": "。"}], "tips": ["小鳥真快樂", "月亮真圓", "蛋糕真香甜", "衣服真乾淨"]}, {"id": "u2_2", "num": 2, "example": "一隻又一隻的蜜蜂。", "patternDesc": "一（量詞）又一（量詞）的（名詞）", "exampleTokens": [{"c": "一", "z": "ㄧˋ"}, {"c": "隻", "z": "ㄓ"}, {"c": "又", "z": "ㄧㄡˋ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "隻", "z": "ㄓ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "蜜", "z": "ㄇㄧˋ"}, {"c": "蜂", "z": "ㄈㄥ"}, {"t": "。"}], "linkedMeasure": true, "measureMap": {"隻": ["蜜蜂", "蝴蝶", "小鳥", "青蛙", "小貓", "小狗"], "朵": ["花", "白雲", "小花", "紅花"], "顆": ["星星", "蘋果", "糖果", "石頭", "氣球"], "本": ["故事書", "繪本", "書"], "條": ["小魚", "毛巾", "小路"], "片": ["葉子", "餅乾", "雲"]}, "segments": [{"kind": "fixed", "text": "一", "tokens": [{"c": "一", "z": "ㄧ"}]}, {"kind": "slot", "id": "m1", "label": "量詞", "hint": "隻", "color": "sky", "choices": [{"text": "隻", "tokens": [{"c": "隻", "z": "ㄓ"}]}, {"text": "朵", "tokens": [{"c": "朵", "z": "ㄉㄨㄛˇ"}]}, {"text": "顆", "tokens": [{"c": "顆", "z": "ㄎㄜ"}]}, {"text": "本", "tokens": [{"c": "本", "z": "ㄅㄣˇ"}]}, {"text": "條", "tokens": [{"c": "條", "z": "ㄊㄧㄠˊ"}]}, {"text": "片", "tokens": [{"c": "片", "z": "ㄆㄧㄢˋ"}]}]}, {"kind": "fixed", "text": "又一", "tokens": [{"c": "又", "z": "ㄧㄡˋ"}, {"c": "一", "z": "ㄧ"}]}, {"kind": "slot", "id": "m2", "label": "相同量詞", "hint": "隻", "color": "sky", "choices": [{"text": "隻", "tokens": [{"c": "隻", "z": "ㄓ"}]}, {"text": "朵", "tokens": [{"c": "朵", "z": "ㄉㄨㄛˇ"}]}, {"text": "顆", "tokens": [{"c": "顆", "z": "ㄎㄜ"}]}, {"text": "本", "tokens": [{"c": "本", "z": "ㄅㄣˇ"}]}, {"text": "條", "tokens": [{"c": "條", "z": "ㄊㄧㄠˊ"}]}, {"text": "片", "tokens": [{"c": "片", "z": "ㄆㄧㄢˋ"}]}]}, {"kind": "fixed", "text": "的", "tokens": [{"c": "的", "z": "˙ㄉㄜ"}]}, {"kind": "slot", "id": "n1", "label": "名詞", "hint": "蜜蜂", "color": "butter", "choices": [{"text": "蜜蜂", "tokens": [{"c": "蜜", "z": "ㄇㄧˋ"}, {"c": "蜂", "z": "ㄈㄥ"}]}, {"text": "花", "tokens": [{"c": "花", "z": "ㄏㄨㄚ"}]}, {"text": "星星", "tokens": [{"c": "星", "z": "ㄒㄧㄥ"}, {"c": "星", "z": "ㄒㄧㄥ"}]}, {"text": "故事書", "tokens": [{"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"c": "書", "z": "ㄕㄨ"}]}, {"text": "小魚", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "魚", "z": "ㄩˊ"}]}, {"text": "葉子", "tokens": [{"c": "葉", "z": "ㄧㄝˋ"}, {"c": "子", "z": "˙ㄗ"}]}, {"text": "蝴蝶", "tokens": [{"c": "蝴", "z": "ㄏㄨˊ"}, {"c": "蝶", "z": "ㄉㄧㄝˊ"}]}, {"text": "小鳥", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "鳥", "z": "ㄋㄧㄠˇ"}]}, {"text": "青蛙", "tokens": [{"c": "青", "z": "ㄑㄧㄥ"}, {"c": "蛙", "z": "ㄨㄚ"}]}, {"text": "小貓", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "貓", "z": "ㄇㄠ"}]}, {"text": "小狗", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "狗", "z": "ㄍㄡˇ"}]}, {"text": "白雲", "tokens": [{"c": "白", "z": "ㄅㄞˊ"}, {"c": "雲", "z": "ㄩㄣˊ"}]}, {"text": "小花", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "花", "z": "ㄏㄨㄚ"}]}, {"text": "紅花", "tokens": [{"c": "紅", "z": "ㄏㄨㄥˊ"}, {"c": "花", "z": "ㄏㄨㄚ"}]}, {"text": "蘋果", "tokens": [{"c": "蘋", "z": "ㄆㄧㄥˊ"}, {"c": "果", "z": "ㄍㄨㄛˇ"}]}, {"text": "糖果", "tokens": [{"c": "糖", "z": "ㄊㄤˊ"}, {"c": "果", "z": "ㄍㄨㄛˇ"}]}, {"text": "石頭", "tokens": [{"c": "石", "z": "ㄕˊ"}, {"c": "頭", "z": "˙ㄊㄡ"}]}, {"text": "氣球", "tokens": [{"c": "氣", "z": "ㄑㄧˋ"}, {"c": "球", "z": "ㄑㄧㄡˊ"}]}, {"text": "繪本", "tokens": [{"c": "繪", "z": "ㄏㄨㄟˋ"}, {"c": "本", "z": "ㄅㄣˇ"}]}, {"text": "書", "tokens": [{"c": "書", "z": "ㄕㄨ"}]}, {"text": "毛巾", "tokens": [{"c": "毛", "z": "ㄇㄠˊ"}, {"c": "巾", "z": "ㄐㄧㄣ"}]}, {"text": "小路", "tokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "路", "z": "ㄌㄨˋ"}]}, {"text": "餅乾", "tokens": [{"c": "餅", "z": "ㄅㄧㄥˇ"}, {"c": "乾", "z": "ㄍㄢ"}]}, {"text": "雲", "tokens": [{"c": "雲", "z": "ㄩㄣˊ"}]}]}, {"kind": "punct", "text": "。"}], "verticalCells": [{"kind": "fixed", "text": "一", "tokens": [{"c": "一", "z": "ㄧ"}]}, {"kind": "canvas", "label": "量詞", "hint": "隻"}, {"kind": "fixed", "text": "又", "tokens": [{"c": "又", "z": "ㄧㄡˋ"}]}, {"kind": "fixed", "text": "一", "tokens": [{"c": "一", "z": "ㄧ"}]}, {"kind": "canvas", "label": "量詞", "hint": "隻"}, {"kind": "fixed", "text": "的", "tokens": [{"c": "的", "z": "˙ㄉㄜ"}]}, {"kind": "canvas", "label": "名詞", "hint": "蜜蜂"}, {"kind": "punct", "text": "。"}], "tips": ["一朵又一朵的花", "一顆又一顆的星星", "一條又一條的小魚", "一片又一片的葉子"]}, {"id": "u2_3", "num": 3, "example": "媽媽和表姐一起切蛋糕。", "patternDesc": "（誰）和（誰）一起（動作）（東西）", "exampleTokens": [{"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}, {"c": "和", "z": "ㄏㄢˋ"}, {"c": "表", "z": "ㄅㄧㄠˇ"}, {"c": "姐", "z": "ㄐㄧㄝˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"c": "切", "z": "ㄑㄧㄝ"}, {"c": "蛋", "z": "ㄉㄢˋ"}, {"c": "糕", "z": "ㄍㄠ"}, {"t": "。"}], "segments": [{"kind": "slot", "id": "p1", "label": "人物 A", "hint": "媽媽", "color": "peach", "choices": [{"text": "爸爸", "tokens": [{"c": "爸", "z": "ㄅㄚˋ"}, {"c": "爸", "z": "˙ㄅㄚ"}]}, {"text": "媽媽", "tokens": [{"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}]}, {"text": "哥哥", "tokens": [{"c": "哥", "z": "ㄍㄜ"}, {"c": "哥", "z": "˙ㄍㄜ"}]}, {"text": "弟弟", "tokens": [{"c": "弟", "z": "ㄉㄧˋ"}, {"c": "弟", "z": "˙ㄉㄧ"}]}, {"text": "妹妹", "tokens": [{"c": "妹", "z": "ㄇㄟˋ"}, {"c": "妹", "z": "˙ㄇㄟ"}]}, {"text": "老師", "tokens": [{"c": "老", "z": "ㄌㄠˇ"}, {"c": "師", "z": "ㄕ"}]}]}, {"kind": "fixed", "text": "和", "tokens": [{"c": "和", "z": "ㄏㄢˋ"}]}, {"kind": "slot", "id": "p2", "label": "人物 B", "hint": "表姐", "color": "lavender", "choices": [{"text": "表哥", "tokens": [{"c": "表", "z": "ㄅㄧㄠˇ"}, {"c": "哥", "z": "ㄍㄜ"}]}, {"text": "姐姐", "tokens": [{"c": "姐", "z": "ㄐㄧㄝˇ"}, {"c": "姐", "z": "ㄐㄧㄝˇ"}]}, {"text": "爺爺", "tokens": [{"c": "爺", "z": "ㄧㄝˊ"}, {"c": "爺", "z": "˙ㄧㄝ"}]}, {"text": "奶奶", "tokens": [{"c": "奶", "z": "ㄋㄞˇ"}, {"c": "奶", "z": "˙ㄋㄞ"}]}, {"text": "朋友", "tokens": [{"c": "朋", "z": "ㄆㄥˊ"}, {"c": "友", "z": "ㄧㄡˇ"}]}, {"text": "同學", "tokens": [{"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}]}]}, {"kind": "fixed", "text": "一起", "tokens": [{"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}]}, {"kind": "slot", "id": "v1", "label": "動作", "hint": "切", "color": "mint", "choices": [{"text": "吃", "tokens": [{"c": "吃", "z": "ㄔ"}]}, {"text": "切", "tokens": [{"c": "切", "z": "ㄑㄧㄝ"}]}, {"text": "畫", "tokens": [{"c": "畫", "z": "ㄏㄨㄚˋ"}]}, {"text": "看", "tokens": [{"c": "看", "z": "ㄎㄢˋ"}]}, {"text": "玩", "tokens": [{"c": "玩", "z": "ㄨㄢˊ"}]}, {"text": "買", "tokens": [{"c": "買", "z": "ㄇㄞˇ"}]}]}, {"kind": "slot", "id": "o1", "label": "東西", "hint": "蛋糕", "color": "butter", "choices": [{"text": "餅乾", "tokens": [{"c": "餅", "z": "ㄅㄧㄥˇ"}, {"c": "乾", "z": "ㄍㄢ"}]}, {"text": "西瓜", "tokens": [{"c": "西", "z": "ㄒㄧ"}, {"c": "瓜", "z": "ㄍㄨㄚ"}]}, {"text": "星星", "tokens": [{"c": "星", "z": "ㄒㄧㄥ"}, {"c": "星", "z": "ㄒㄧㄥ"}]}, {"text": "故事書", "tokens": [{"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"c": "書", "z": "ㄕㄨ"}]}, {"text": "積木", "tokens": [{"c": "積", "z": "ㄐㄧ"}, {"c": "木", "z": "ㄇㄨˋ"}]}, {"text": "牛奶", "tokens": [{"c": "牛", "z": "ㄋㄧㄡˊ"}, {"c": "奶", "z": "ㄋㄞˇ"}]}]}, {"kind": "punct", "text": "。"}], "verticalCells": [{"kind": "canvas", "label": "誰", "hint": "媽媽"}, {"kind": "fixed", "text": "和", "tokens": [{"c": "和", "z": "ㄏㄢˋ"}]}, {"kind": "canvas", "label": "誰", "hint": "表姐"}, {"kind": "fixed", "text": "一起", "tokens": [{"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}]}, {"kind": "canvas", "label": "動作", "hint": "切"}, {"kind": "canvas", "label": "東西", "hint": "蛋糕"}, {"kind": "punct", "text": "。"}], "tips": ["爸爸和哥哥一起踢球", "我和朋友一起看書", "奶奶和妹妹一起吃西瓜", "老師和同學一起畫畫"]}, {"id": "u2_4", "num": 4, "example": "書桌下是小海的雨傘。", "patternDesc": "（地方／東西）（方位）是（誰的）（物品）", "exampleTokens": [{"c": "書", "z": "ㄕㄨ"}, {"c": "桌", "z": "ㄓㄨㄛ"}, {"c": "下", "z": "ㄒㄧㄚˋ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "海", "z": "ㄏㄞˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "雨", "z": "ㄩˇ"}, {"c": "傘", "z": "ㄙㄢˇ"}, {"t": "。"}], "segments": [{"kind": "slot", "id": "l1", "label": "地方", "hint": "書桌", "color": "sky", "choices": [{"text": "椅子", "tokens": [{"c": "椅", "z": "ㄧˇ"}, {"c": "子", "z": "˙ㄗ"}]}, {"text": "沙發", "tokens": [{"c": "沙", "z": "ㄕㄚ"}, {"c": "發", "z": "ㄈㄚ"}]}, {"text": "書櫃", "tokens": [{"c": "書", "z": "ㄕㄨ"}, {"c": "櫃", "z": "ㄍㄨㄟˋ"}]}, {"text": "大樹", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "樹", "z": "ㄕㄨˋ"}]}, {"text": "床", "tokens": [{"c": "床", "z": "ㄔㄨㄤˊ"}]}, {"text": "箱子", "tokens": [{"c": "箱", "z": "ㄒㄧㄤ"}, {"c": "子", "z": "˙ㄗ"}]}]}, {"kind": "slot", "id": "d1", "label": "方位", "hint": "下", "color": "butter", "choices": [{"text": "上", "tokens": [{"c": "上", "z": "ㄕㄤˋ"}]}, {"text": "下", "tokens": [{"c": "下", "z": "ㄒㄧㄚˋ"}]}, {"text": "裡", "tokens": [{"c": "裡", "z": "ㄌㄧˇ"}]}, {"text": "旁", "tokens": [{"c": "旁", "z": "ㄆㄤˊ"}]}, {"text": "前", "tokens": [{"c": "前", "z": "ㄑㄧㄢˊ"}]}, {"text": "後", "tokens": [{"c": "後", "z": "ㄏㄡˋ"}]}]}, {"kind": "fixed", "text": "是", "tokens": [{"c": "是", "z": "ㄕˋ"}]}, {"kind": "slot", "id": "w1", "label": "誰的", "hint": "小海的", "color": "peach", "choices": [{"text": "我的", "tokens": [{"c": "我", "z": "ㄨㄛˇ"}, {"c": "的", "z": "˙ㄉㄜ"}]}, {"text": "爸爸的", "tokens": [{"c": "爸", "z": "ㄅㄚˋ"}, {"c": "爸", "z": "˙ㄅㄚ"}, {"c": "的", "z": "˙ㄉㄜ"}]}, {"text": "媽媽的", "tokens": [{"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}, {"c": "的", "z": "˙ㄉㄜ"}]}, {"text": "弟弟的", "tokens": [{"c": "弟", "z": "ㄉㄧˋ"}, {"c": "弟", "z": "˙ㄉㄧ"}, {"c": "的", "z": "˙ㄉㄜ"}]}, {"text": "哥哥的", "tokens": [{"c": "哥", "z": "ㄍㄜ"}, {"c": "哥", "z": "˙ㄍㄜ"}, {"c": "的", "z": "˙ㄉㄜ"}]}, {"text": "老師的", "tokens": [{"c": "老", "z": "ㄌㄠˇ"}, {"c": "師", "z": "ㄕ"}, {"c": "的", "z": "˙ㄉㄜ"}]}]}, {"kind": "slot", "id": "i1", "label": "物品", "hint": "雨傘", "color": "mint", "choices": [{"text": "書包", "tokens": [{"c": "書", "z": "ㄕㄨ"}, {"c": "包", "z": "ㄅㄠ"}]}, {"text": "水壺", "tokens": [{"c": "水", "z": "ㄕㄨㄟˇ"}, {"c": "壺", "z": "ㄏㄨˊ"}]}, {"text": "帽子", "tokens": [{"c": "帽", "z": "ㄇㄠˋ"}, {"c": "子", "z": "˙ㄗ"}]}, {"text": "橡皮擦", "tokens": [{"c": "橡", "z": "ㄒㄧㄤˋ"}, {"c": "皮", "z": "ㄆㄧˊ"}, {"c": "擦", "z": "ㄘㄚ"}]}, {"text": "鉛筆盒", "tokens": [{"c": "鉛", "z": "ㄑㄧㄢ"}, {"c": "筆", "z": "ㄅㄧˇ"}, {"c": "盒", "z": "ㄏㄜˊ"}]}, {"text": "鞋子", "tokens": [{"c": "鞋", "z": "ㄒㄧㄝˊ"}, {"c": "子", "z": "˙ㄗ"}]}]}, {"kind": "punct", "text": "。"}], "verticalCells": [{"kind": "canvas", "label": "地方", "hint": "書桌"}, {"kind": "canvas", "label": "方位", "hint": "下"}, {"kind": "fixed", "text": "是", "tokens": [{"c": "是", "z": "ㄕˋ"}]}, {"kind": "canvas", "label": "誰的", "hint": "小海的"}, {"kind": "canvas", "label": "物品", "hint": "雨傘"}, {"kind": "punct", "text": "。"}], "tips": ["椅子上是爸爸的外套", "大樹下是小貓的玩具", "書包裡是我的水壺", "床上是妹妹的娃娃"]}, {"id": "u2_5", "num": 5, "example": "這是我的書櫃。", "patternDesc": "這是（誰）的（東西）", "exampleTokens": [{"c": "這", "z": "ㄓㄜˋ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "我", "z": "ㄨㄛˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "書", "z": "ㄕㄨ"}, {"c": "櫃", "z": "ㄍㄨㄟˋ"}, {"t": "。"}], "segments": [{"kind": "fixed", "text": "這是", "tokens": [{"c": "這", "z": "ㄓㄜˋ"}, {"c": "是", "z": "ㄕˋ"}]}, {"kind": "slot", "id": "w1", "label": "誰", "hint": "我", "color": "peach", "choices": [{"text": "我", "tokens": [{"c": "我", "z": "ㄨㄛˇ"}]}, {"text": "爸爸", "tokens": [{"c": "爸", "z": "ㄅㄚˋ"}, {"c": "爸", "z": "˙ㄅㄚ"}]}, {"text": "媽媽", "tokens": [{"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}]}, {"text": "哥哥", "tokens": [{"c": "哥", "z": "ㄍㄜ"}, {"c": "哥", "z": "˙ㄍㄜ"}]}, {"text": "姊姊", "tokens": [{"c": "姊", "z": "ㄐㄧㄝˇ"}, {"c": "姊", "z": "˙ㄐㄧㄝ"}]}, {"text": "同學", "tokens": [{"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}]}]}, {"kind": "fixed", "text": "的", "tokens": [{"c": "的", "z": "˙ㄉㄜ"}]}, {"kind": "slot", "id": "i1", "label": "東西", "hint": "書櫃", "color": "sky", "choices": [{"text": "書桌", "tokens": [{"c": "書", "z": "ㄕㄨ"}, {"c": "桌", "z": "ㄓㄨㄛ"}]}, {"text": "書包", "tokens": [{"c": "書", "z": "ㄕㄨ"}, {"c": "包", "z": "ㄅㄠ"}]}, {"text": "彩色筆", "tokens": [{"c": "彩", "z": "ㄘㄞˇ"}, {"c": "色", "z": "ㄙㄜˋ"}, {"c": "筆", "z": "ㄅㄧˇ"}]}, {"text": "水壺", "tokens": [{"c": "水", "z": "ㄕㄨㄟˇ"}, {"c": "壺", "z": "ㄏㄨˊ"}]}, {"text": "帽子", "tokens": [{"c": "帽", "z": "ㄇㄠˋ"}, {"c": "子", "z": "˙ㄗ"}]}, {"text": "腳踏車", "tokens": [{"c": "腳", "z": "ㄐㄧㄠˇ"}, {"c": "踏", "z": "ㄊㄚˋ"}, {"c": "車", "z": "ㄔㄜ"}]}]}, {"kind": "punct", "text": "。"}], "verticalCells": [{"kind": "fixed", "text": "這是", "tokens": [{"c": "這", "z": "ㄓㄜˋ"}, {"c": "是", "z": "ㄕˋ"}]}, {"kind": "canvas", "label": "誰", "hint": "我"}, {"kind": "fixed", "text": "的", "tokens": [{"c": "的", "z": "˙ㄉㄜ"}]}, {"kind": "canvas", "label": "東西", "hint": "書櫃"}, {"kind": "punct", "text": "。"}], "tips": ["這是爸爸的腳踏車", "這是妹妹的帽子", "這是同學的彩色筆", "這是我的水壺"]}], "v5": [{"id": "v5_1", "type": "v5", "idiomKey": 1, "lesson": "第一課", "idiom": "手舞足蹈", "chars": [{"idx": 0, "c": "手", "z": "ㄕㄡˇ", "blank": true, "opts": ["手", "毛", "牛", "才"], "bNum": 1}, {"idx": 1, "c": "舞", "z": "ㄨˇ", "blank": false}, {"idx": 2, "c": "足", "z": "ㄗㄨˊ", "blank": false}, {"idx": 3, "c": "蹈", "z": "ㄉㄠˇ", "blank": false}], "def": "高興得手腳都舞動起來。", "defTokens": [{"c": "高", "z": "ㄍㄠ"}, {"c": "興", "z": "ㄒㄧㄥˋ"}, {"c": "得", "z": "˙ㄉㄜ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"c": "腳", "z": "ㄐㄧㄠˇ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "舞", "z": "ㄨˇ"}, {"c": "動", "z": "ㄉㄨㄥˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"c": "來", "z": "˙ㄌㄞ"}, {"t": "。"}]}, {"id": "v5_2", "type": "v5", "idiomKey": 2, "lesson": "第一課", "idiom": "力爭上游", "chars": [{"idx": 0, "c": "力", "z": "ㄌㄧˋ", "blank": false}, {"idx": 1, "c": "爭", "z": "ㄓㄥ", "blank": false}, {"idx": 2, "c": "上", "z": "ㄕㄤˋ", "blank": true, "opts": ["上", "下", "土", "千"], "bNum": 1}, {"idx": 3, "c": "游", "z": "ㄧㄡˊ", "blank": false}], "def": "努力學習，求取進步。", "defTokens": [{"c": "努", "z": "ㄋㄨˇ"}, {"c": "力", "z": "ㄌㄧˋ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}, {"c": "習", "z": "ㄒㄧˊ"}, {"t": "，"}, {"c": "求", "z": "ㄑㄧㄡˊ"}, {"c": "取", "z": "ㄑㄩˇ"}, {"c": "進", "z": "ㄐㄧㄣˋ"}, {"c": "步", "z": "ㄅㄨˋ"}, {"t": "。"}]}, {"id": "v5_3", "type": "v5", "idiomKey": 3, "lesson": "第二課", "idiom": "口是心非", "chars": [{"idx": 0, "c": "口", "z": "ㄎㄡˇ", "blank": true, "opts": ["口", "日", "田", "目"], "bNum": 1}, {"idx": 1, "c": "是", "z": "ㄕˋ", "blank": true, "opts": ["是", "早", "足", "星"], "bNum": 2}, {"idx": 2, "c": "心", "z": "ㄒㄧㄣ", "blank": false}, {"idx": 3, "c": "非", "z": "ㄈㄟ", "blank": false}], "def": "嘴巴說的和心裡想的不一樣。", "defTokens": [{"c": "嘴", "z": "ㄗㄨㄟˇ"}, {"c": "巴", "z": "ㄅㄚ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "和", "z": "ㄏㄢˋ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"c": "裡", "z": "ㄌㄧˇ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "樣", "z": "ㄧㄤˋ"}, {"t": "。"}]}, {"id": "v5_4", "type": "v5", "idiomKey": 4, "lesson": "第二課", "idiom": "多此一舉", "chars": [{"idx": 0, "c": "多", "z": "ㄉㄨㄛ", "blank": true, "opts": ["多", "夕", "外", "名"], "bNum": 1}, {"idx": 1, "c": "此", "z": "ㄘˇ", "blank": false}, {"idx": 2, "c": "一", "z": "ㄧˋ", "blank": false}, {"idx": 3, "c": "舉", "z": "ㄐㄩˇ", "blank": false}], "def": "做了不必要、多餘的事情。", "defTokens": [{"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"c": "不", "z": "ㄅㄨˊ"}, {"c": "必", "z": "ㄅㄧˋ"}, {"c": "要", "z": "ㄧㄠˋ"}, {"t": "、"}, {"c": "多", "z": "ㄉㄨㄛ"}, {"c": "餘", "z": "ㄩˊ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "事", "z": "ㄕˋ"}, {"c": "情", "z": "ㄑㄧㄥˊ"}, {"t": "。"}]}, {"id": "v5_5", "type": "v5", "idiomKey": 5, "lesson": "第三課", "idiom": "人山人海", "chars": [{"idx": 0, "c": "人", "z": "ㄖㄣˊ", "blank": false}, {"idx": 1, "c": "山", "z": "ㄕㄢ", "blank": true, "opts": ["山", "出", "巾", "小"], "bNum": 1}, {"idx": 2, "c": "人", "z": "ㄖㄣˊ", "blank": false}, {"idx": 3, "c": "海", "z": "ㄏㄞˇ", "blank": true, "opts": ["海", "每", "池", "河"], "bNum": 2}], "def": "形容人非常多，聚集在一起，很熱鬧。", "defTokens": [{"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "非", "z": "ㄈㄟ"}, {"c": "常", "z": "ㄔㄤˊ"}, {"c": "多", "z": "ㄉㄨㄛ"}, {"t": "，"}, {"c": "聚", "z": "ㄐㄩˋ"}, {"c": "集", "z": "ㄐㄧˊ"}, {"c": "在", "z": "ㄗㄞˋ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"t": "，"}, {"c": "很", "z": "ㄏㄣˇ"}, {"c": "熱", "z": "ㄖㄜˋ"}, {"c": "鬧", "z": "ㄋㄠˋ"}, {"t": "。"}]}, {"id": "v5_6", "type": "v5", "idiomKey": 6, "lesson": "第三課", "idiom": "大公無私", "chars": [{"idx": 0, "c": "大", "z": "ㄉㄚˋ", "blank": true, "opts": ["大", "太", "天", "犬"], "bNum": 1}, {"idx": 1, "c": "公", "z": "ㄍㄨㄥ", "blank": false}, {"idx": 2, "c": "無", "z": "ㄨˊ", "blank": false}, {"idx": 3, "c": "私", "z": "ㄙ", "blank": false}], "def": "做事公平公正，不偏心。", "defTokens": [{"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "事", "z": "ㄕˋ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "平", "z": "ㄆㄧㄥˊ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "正", "z": "ㄓㄥˋ"}, {"t": "，"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "偏", "z": "ㄆㄧㄢ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"t": "。"}]}, {"id": "v5_7", "type": "v5", "idiomKey": 7, "lesson": "第四課", "idiom": "兩全其美", "chars": [{"idx": 0, "c": "兩", "z": "ㄌㄧㄤˇ", "blank": true, "opts": ["兩", "雨", "西", "內"], "bNum": 1}, {"idx": 1, "c": "全", "z": "ㄑㄩㄢˊ", "blank": false}, {"idx": 2, "c": "其", "z": "ㄑㄧˊ", "blank": false}, {"idx": 3, "c": "美", "z": "ㄇㄟˇ", "blank": false}], "def": "讓雙方都能得到滿意的結果。", "defTokens": [{"c": "讓", "z": "ㄖㄤˋ"}, {"c": "雙", "z": "ㄕㄨㄤ"}, {"c": "方", "z": "ㄈㄤ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "能", "z": "ㄋㄥˊ"}, {"c": "得", "z": "ㄉㄜˊ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "滿", "z": "ㄇㄢˇ"}, {"c": "意", "z": "ㄧˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "結", "z": "ㄐㄧㄝˊ"}, {"c": "果", "z": "ㄍㄨㄛˇ"}, {"t": "。"}]}, {"id": "v5_8", "type": "v5", "idiomKey": 8, "lesson": "第四課", "idiom": "眉開眼笑", "chars": [{"idx": 0, "c": "眉", "z": "ㄇㄟˊ", "blank": false}, {"idx": 1, "c": "開", "z": "ㄎㄞ", "blank": true, "opts": ["開", "關", "門", "問"], "bNum": 1}, {"idx": 2, "c": "眼", "z": "ㄧㄢˇ", "blank": false}, {"idx": 3, "c": "笑", "z": "ㄒㄧㄠˋ", "blank": false}], "def": "形容非常高興的樣子。", "defTokens": [{"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "非", "z": "ㄈㄟ"}, {"c": "常", "z": "ㄔㄤˊ"}, {"c": "高", "z": "ㄍㄠ"}, {"c": "興", "z": "ㄒㄧㄥˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "樣", "z": "ㄧㄤˋ"}, {"c": "子", "z": "˙ㄗ"}, {"t": "。"}]}, {"id": "v5_9", "type": "v5", "idiomKey": 9, "lesson": "第五課", "idiom": "班門弄斧", "chars": [{"idx": 0, "c": "班", "z": "ㄅㄢ", "blank": false}, {"idx": 1, "c": "門", "z": "ㄇㄣˊ", "blank": true, "opts": ["門", "問", "間", "開"], "bNum": 1}, {"idx": 2, "c": "弄", "z": "ㄋㄨㄥˋ", "blank": false}, {"idx": 3, "c": "斧", "z": "ㄈㄨˇ", "blank": false}], "def": "在專家面前賣弄自己的本領。", "defTokens": [{"c": "在", "z": "ㄗㄞˋ"}, {"c": "專", "z": "ㄓㄨㄢ"}, {"c": "家", "z": "ㄐㄧㄚ"}, {"c": "面", "z": "ㄇㄧㄢˋ"}, {"c": "前", "z": "ㄑㄧㄢˊ"}, {"c": "賣", "z": "ㄇㄞˋ"}, {"c": "弄", "z": "ㄋㄨㄥˋ"}, {"c": "自", "z": "ㄗˋ"}, {"c": "己", "z": "ㄐㄧˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "本", "z": "ㄅㄣˇ"}, {"c": "領", "z": "ㄌㄧㄥˇ"}, {"t": "。"}]}, {"id": "v5_10", "type": "v5", "idiomKey": 10, "lesson": "第五課", "idiom": "大同小異", "chars": [{"idx": 0, "c": "大", "z": "ㄉㄚˋ", "blank": false}, {"idx": 1, "c": "同", "z": "ㄊㄨㄥˊ", "blank": true, "opts": ["同", "向", "問", "回"], "bNum": 1}, {"idx": 2, "c": "小", "z": "ㄒㄧㄠˇ", "blank": false}, {"idx": 3, "c": "異", "z": "ㄧˋ", "blank": false}], "def": "大部分相同，只有一點不同。", "defTokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "部", "z": "ㄅㄨˋ"}, {"c": "分", "z": "ㄈㄣˋ"}, {"c": "相", "z": "ㄒㄧㄤ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"t": "，"}, {"c": "只", "z": "ㄓˇ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "點", "z": "ㄉㄧㄢˇ"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"t": "。"}]}, {"id": "v5_11", "type": "v5", "idiomKey": 11, "lesson": "第六課", "idiom": "黑白分明", "chars": [{"idx": 0, "c": "黑", "z": "ㄏㄟ", "blank": false}, {"idx": 1, "c": "白", "z": "ㄅㄞˊ", "blank": true, "opts": ["白", "自", "百", "日"], "bNum": 1}, {"idx": 2, "c": "分", "z": "ㄈㄣ", "blank": false}, {"idx": 3, "c": "明", "z": "ㄇㄧㄥˊ", "blank": false}], "def": "黑白區別清楚，也比喻能分辨是非善惡。", "defTokens": [{"c": "黑", "z": "ㄏㄟ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "區", "z": "ㄑㄩ"}, {"c": "別", "z": "ㄅㄧㄝˊ"}, {"c": "清", "z": "ㄑㄧㄥ"}, {"c": "楚", "z": "ㄔㄨˇ"}, {"t": "，"}, {"c": "也", "z": "ㄧㄝˇ"}, {"c": "比", "z": "ㄅㄧˇ"}, {"c": "喻", "z": "ㄩˋ"}, {"c": "能", "z": "ㄋㄥˊ"}, {"c": "分", "z": "ㄈㄣ"}, {"c": "辨", "z": "ㄅㄧㄢˋ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "非", "z": "ㄈㄟ"}, {"c": "善", "z": "ㄕㄢˋ"}, {"c": "惡", "z": "ㄜˋ"}, {"t": "。"}]}, {"id": "v5_12", "type": "v5", "idiomKey": 12, "lesson": "第六課", "idiom": "走馬看花", "chars": [{"idx": 0, "c": "走", "z": "ㄗㄡˇ", "blank": true, "opts": ["走", "足", "去", "土"], "bNum": 1}, {"idx": 1, "c": "馬", "z": "ㄇㄚˇ", "blank": false}, {"idx": 2, "c": "看", "z": "ㄎㄢˋ", "blank": false}, {"idx": 3, "c": "花", "z": "ㄏㄨㄚ", "blank": true, "opts": ["花", "草", "菜", "化"], "bNum": 2}], "def": "匆匆忙忙地觀看，沒有仔細了解。", "defTokens": [{"c": "匆", "z": "ㄘㄨㄥ"}, {"c": "匆", "z": "ㄘㄨㄥ"}, {"c": "忙", "z": "ㄇㄤˊ"}, {"c": "忙", "z": "ㄇㄤˊ"}, {"c": "地", "z": "˙ㄉㄜ"}, {"c": "觀", "z": "ㄍㄨㄢ"}, {"c": "看", "z": "ㄎㄢˋ"}, {"t": "，"}, {"c": "沒", "z": "ㄇㄟˊ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "仔", "z": "ㄗˇ"}, {"c": "細", "z": "ㄒㄧˋ"}, {"c": "了", "z": "ㄌㄧㄠˇ"}, {"c": "解", "z": "ㄐㄧㄝˇ"}, {"t": "。"}]}], "v6": [{"id": "v6_1", "type": "v6", "idiomKey": 1, "origNum": 1, "lesson": "第一課", "stem": "聽到班上得到比賽第一名，小安開心得又跳又拍手。可以用哪一個成語來形容小安的樣子？", "stemTokens": [{"c": "聽", "z": "ㄊㄧㄥ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "班", "z": "ㄅㄢ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"c": "得", "z": "ㄉㄜˊ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "比", "z": "ㄅㄧˇ"}, {"c": "賽", "z": "ㄙㄞˋ"}, {"c": "第", "z": "ㄉㄧˋ"}, {"c": "一", "z": "ㄧ"}, {"c": "名", "z": "ㄇㄧㄥˊ"}, {"t": "，"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "安", "z": "ㄢ"}, {"c": "開", "z": "ㄎㄞ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"c": "得", "z": "˙ㄉㄜ"}, {"c": "又", "z": "ㄧㄡˋ"}, {"c": "跳", "z": "ㄊㄧㄠˋ"}, {"c": "又", "z": "ㄧㄡˋ"}, {"c": "拍", "z": "ㄆㄞ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "安", "z": "ㄢ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "樣", "z": "ㄧㄤˋ"}, {"c": "子", "z": "˙ㄗ"}, {"t": "？"}], "options": [{"text": "力爭上游", "tokens": [{"c": "力", "z": "ㄌㄧˋ"}, {"c": "爭", "z": "ㄓㄥ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"c": "游", "z": "ㄧㄡˊ"}]}, {"text": "手舞足蹈", "tokens": [{"c": "手", "z": "ㄕㄡˇ"}, {"c": "舞", "z": "ㄨˇ"}, {"c": "足", "z": "ㄗㄨˊ"}, {"c": "蹈", "z": "ㄉㄠˇ"}]}, {"text": "走馬看花", "tokens": [{"c": "走", "z": "ㄗㄡˇ"}, {"c": "馬", "z": "ㄇㄚˇ"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "花", "z": "ㄏㄨㄚ"}]}, {"text": "大同小異", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "異", "z": "ㄧˋ"}]}], "answer": "手舞足蹈", "def": "高興得手腳都舞動起來。", "defTokens": [{"c": "高", "z": "ㄍㄠ"}, {"c": "興", "z": "ㄒㄧㄥˋ"}, {"c": "得", "z": "˙ㄉㄜ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"c": "腳", "z": "ㄐㄧㄠˇ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "舞", "z": "ㄨˇ"}, {"c": "動", "z": "ㄉㄨㄥˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"c": "來", "z": "˙ㄌㄞ"}, {"t": "。"}]}, {"id": "v6_5", "type": "v6", "idiomKey": 5, "origNum": 2, "lesson": "第三課", "stem": "假日，小晴和同學一起到動物園玩，入口處排著長長的隊伍，園裡到處都是遊客，走起路來還要小心，才不會撞到別人。可以用哪一個成語來形容這個情景？", "stemTokens": [{"c": "假", "z": "ㄐㄧㄚˋ"}, {"c": "日", "z": "ㄖˋ"}, {"t": "，"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "晴", "z": "ㄑㄧㄥˊ"}, {"c": "和", "z": "ㄏㄢˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "動", "z": "ㄉㄨㄥˋ"}, {"c": "物", "z": "ㄨˋ"}, {"c": "園", "z": "ㄩㄢˊ"}, {"c": "玩", "z": "ㄨㄢˊ"}, {"t": "，"}, {"c": "入", "z": "ㄖㄨˋ"}, {"c": "口", "z": "ㄎㄡˇ"}, {"c": "處", "z": "ㄔㄨˋ"}, {"c": "排", "z": "ㄆㄞˊ"}, {"c": "著", "z": "˙ㄓㄜ"}, {"c": "長", "z": "ㄔㄤˊ"}, {"c": "長", "z": "ㄔㄤˊ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "隊", "z": "ㄉㄨㄟˋ"}, {"c": "伍", "z": "ㄨˇ"}, {"t": "，"}, {"c": "園", "z": "ㄩㄢˊ"}, {"c": "裡", "z": "ㄌㄧˇ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "處", "z": "ㄔㄨˋ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "遊", "z": "ㄧㄡˊ"}, {"c": "客", "z": "ㄎㄜˋ"}, {"t": "，"}, {"c": "走", "z": "ㄗㄡˇ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"c": "路", "z": "ㄌㄨˋ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "還", "z": "ㄏㄞˊ"}, {"c": "要", "z": "ㄧㄠˋ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"t": "，"}, {"c": "才", "z": "ㄘㄞˊ"}, {"c": "不", "z": "ㄅㄨˊ"}, {"c": "會", "z": "ㄏㄨㄟˋ"}, {"c": "撞", "z": "ㄓㄨㄤˋ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "別", "z": "ㄅㄧㄝˊ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "這", "z": "ㄓㄜˋ"}, {"c": "個", "z": "ㄍㄜˋ"}, {"c": "情", "z": "ㄑㄧㄥˊ"}, {"c": "景", "z": "ㄐㄧㄥˇ"}, {"t": "？"}], "options": [{"text": "大同小異", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "異", "z": "ㄧˋ"}]}, {"text": "兩全其美", "tokens": [{"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "全", "z": "ㄑㄩㄢˊ"}, {"c": "其", "z": "ㄑㄧˊ"}, {"c": "美", "z": "ㄇㄟˇ"}]}, {"text": "班門弄斧", "tokens": [{"c": "班", "z": "ㄅㄢ"}, {"c": "門", "z": "ㄇㄣˊ"}, {"c": "弄", "z": "ㄋㄨㄥˋ"}, {"c": "斧", "z": "ㄈㄨˇ"}]}, {"text": "人山人海", "tokens": [{"c": "人", "z": "ㄖㄣˊ"}, {"c": "山", "z": "ㄕㄢ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "海", "z": "ㄏㄞˇ"}]}], "answer": "人山人海", "def": "形容人非常多，聚集在一起，很熱鬧。", "defTokens": [{"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "非", "z": "ㄈㄟ"}, {"c": "常", "z": "ㄔㄤˊ"}, {"c": "多", "z": "ㄉㄨㄛ"}, {"t": "，"}, {"c": "聚", "z": "ㄐㄩˋ"}, {"c": "集", "z": "ㄐㄧˊ"}, {"c": "在", "z": "ㄗㄞˋ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "起", "z": "ㄑㄧˇ"}, {"t": "，"}, {"c": "很", "z": "ㄏㄣˇ"}, {"c": "熱", "z": "ㄖㄜˋ"}, {"c": "鬧", "z": "ㄋㄠˋ"}, {"t": "。"}]}, {"id": "v6_2", "type": "v6", "idiomKey": 2, "origNum": 3, "lesson": "第一課", "stem": "小宇這次考得不理想，他沒有放棄，每天認真練習，希望下一次能更進步。可以用哪一個成語來形容小宇？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "宇", "z": "ㄩˇ"}, {"c": "這", "z": "ㄓㄜˋ"}, {"c": "次", "z": "ㄘˋ"}, {"c": "考", "z": "ㄎㄠˇ"}, {"c": "得", "z": "˙ㄉㄜ"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "理", "z": "ㄌㄧˇ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"t": "，"}, {"c": "他", "z": "ㄊㄚ"}, {"c": "沒", "z": "ㄇㄟˊ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "放", "z": "ㄈㄤˋ"}, {"c": "棄", "z": "ㄑㄧˋ"}, {"t": "，"}, {"c": "每", "z": "ㄇㄟˇ"}, {"c": "天", "z": "ㄊㄧㄢ"}, {"c": "認", "z": "ㄖㄣˋ"}, {"c": "真", "z": "ㄓㄣ"}, {"c": "練", "z": "ㄌㄧㄢˋ"}, {"c": "習", "z": "ㄒㄧˊ"}, {"t": "，"}, {"c": "希", "z": "ㄒㄧ"}, {"c": "望", "z": "ㄨㄤˋ"}, {"c": "下", "z": "ㄒㄧㄚˋ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "次", "z": "ㄘˋ"}, {"c": "能", "z": "ㄋㄥˊ"}, {"c": "更", "z": "ㄍㄥˋ"}, {"c": "進", "z": "ㄐㄧㄣˋ"}, {"c": "步", "z": "ㄅㄨˋ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "宇", "z": "ㄩˇ"}, {"t": "？"}], "options": [{"text": "力爭上游", "tokens": [{"c": "力", "z": "ㄌㄧˋ"}, {"c": "爭", "z": "ㄓㄥ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"c": "游", "z": "ㄧㄡˊ"}]}, {"text": "大公無私", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "無", "z": "ㄨˊ"}, {"c": "私", "z": "ㄙ"}]}, {"text": "黑白分明", "tokens": [{"c": "黑", "z": "ㄏㄟ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "分", "z": "ㄈㄣ"}, {"c": "明", "z": "ㄇㄧㄥˊ"}]}, {"text": "眉開眼笑", "tokens": [{"c": "眉", "z": "ㄇㄟˊ"}, {"c": "開", "z": "ㄎㄞ"}, {"c": "眼", "z": "ㄧㄢˇ"}, {"c": "笑", "z": "ㄒㄧㄠˋ"}]}], "answer": "力爭上游", "def": "努力學習，求取進步。", "defTokens": [{"c": "努", "z": "ㄋㄨˇ"}, {"c": "力", "z": "ㄌㄧˋ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}, {"c": "習", "z": "ㄒㄧˊ"}, {"t": "，"}, {"c": "求", "z": "ㄑㄧㄡˊ"}, {"c": "取", "z": "ㄑㄩˇ"}, {"c": "進", "z": "ㄐㄧㄣˋ"}, {"c": "步", "z": "ㄅㄨˋ"}, {"t": "。"}]}, {"id": "v6_3", "type": "v6", "idiomKey": 3, "origNum": 4, "lesson": "第二課", "stem": "小美明明很想玩積木，卻對同學說自己一點也不想玩。可以用哪一個成語來形容小美的表現？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "美", "z": "ㄇㄟˇ"}, {"c": "明", "z": "ㄇㄧㄥˊ"}, {"c": "明", "z": "ㄇㄧㄥˊ"}, {"c": "很", "z": "ㄏㄣˇ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"c": "玩", "z": "ㄨㄢˊ"}, {"c": "積", "z": "ㄐㄧ"}, {"c": "木", "z": "ㄇㄨˋ"}, {"t": "，"}, {"c": "卻", "z": "ㄑㄩㄝˋ"}, {"c": "對", "z": "ㄉㄨㄟˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"c": "自", "z": "ㄗˋ"}, {"c": "己", "z": "ㄐㄧˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "點", "z": "ㄉㄧㄢˇ"}, {"c": "也", "z": "ㄧㄝˇ"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"c": "玩", "z": "ㄨㄢˊ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "美", "z": "ㄇㄟˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "表", "z": "ㄅㄧㄠˇ"}, {"c": "現", "z": "ㄒㄧㄢˋ"}, {"t": "？"}], "options": [{"text": "兩全其美", "tokens": [{"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "全", "z": "ㄑㄩㄢˊ"}, {"c": "其", "z": "ㄑㄧˊ"}, {"c": "美", "z": "ㄇㄟˇ"}]}, {"text": "人山人海", "tokens": [{"c": "人", "z": "ㄖㄣˊ"}, {"c": "山", "z": "ㄕㄢ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "海", "z": "ㄏㄞˇ"}]}, {"text": "班門弄斧", "tokens": [{"c": "班", "z": "ㄅㄢ"}, {"c": "門", "z": "ㄇㄣˊ"}, {"c": "弄", "z": "ㄋㄨㄥˋ"}, {"c": "斧", "z": "ㄈㄨˇ"}]}, {"text": "口是心非", "tokens": [{"c": "口", "z": "ㄎㄡˇ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"c": "非", "z": "ㄈㄟ"}]}], "answer": "口是心非", "def": "嘴巴說的和心裡想的不一樣。", "defTokens": [{"c": "嘴", "z": "ㄗㄨㄟˇ"}, {"c": "巴", "z": "ㄅㄚ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "和", "z": "ㄏㄢˋ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"c": "裡", "z": "ㄌㄧˇ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "樣", "z": "ㄧㄤˋ"}, {"t": "。"}]}, {"id": "v6_4", "type": "v6", "idiomKey": 4, "origNum": 5, "lesson": "第二課", "stem": "小安的手已經洗乾淨了，沒有碰到任何東西，卻又馬上洗了一次。可以用哪一個成語來形容他的做法？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "安", "z": "ㄢ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "手", "z": "ㄕㄡˇ"}, {"c": "已", "z": "ㄧˇ"}, {"c": "經", "z": "ㄐㄧㄥ"}, {"c": "洗", "z": "ㄒㄧˇ"}, {"c": "乾", "z": "ㄍㄢ"}, {"c": "淨", "z": "ㄐㄧㄥˋ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"t": "，"}, {"c": "沒", "z": "ㄇㄟˊ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "碰", "z": "ㄆㄥˋ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "任", "z": "ㄖㄣˋ"}, {"c": "何", "z": "ㄏㄜˊ"}, {"c": "東", "z": "ㄉㄨㄥ"}, {"c": "西", "z": "˙ㄒㄧ"}, {"t": "，"}, {"c": "卻", "z": "ㄑㄩㄝˋ"}, {"c": "又", "z": "ㄧㄡˋ"}, {"c": "馬", "z": "ㄇㄚˇ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"c": "洗", "z": "ㄒㄧˇ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "次", "z": "ㄘˋ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "他", "z": "ㄊㄚ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "法", "z": "ㄈㄚˇ"}, {"t": "？"}], "options": [{"text": "大同小異", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "異", "z": "ㄧˋ"}]}, {"text": "兩全其美", "tokens": [{"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "全", "z": "ㄑㄩㄢˊ"}, {"c": "其", "z": "ㄑㄧˊ"}, {"c": "美", "z": "ㄇㄟˇ"}]}, {"text": "多此一舉", "tokens": [{"c": "多", "z": "ㄉㄨㄛ"}, {"c": "此", "z": "ㄘˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "舉", "z": "ㄐㄩˇ"}]}, {"text": "大公無私", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "無", "z": "ㄨˊ"}, {"c": "私", "z": "ㄙ"}]}], "answer": "多此一舉", "def": "做了不必要、多餘的事情。", "defTokens": [{"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "了", "z": "˙ㄌㄜ"}, {"c": "不", "z": "ㄅㄨˊ"}, {"c": "必", "z": "ㄅㄧˋ"}, {"c": "要", "z": "ㄧㄠˋ"}, {"t": "、"}, {"c": "多", "z": "ㄉㄨㄛ"}, {"c": "餘", "z": "ㄩˊ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "事", "z": "ㄕˋ"}, {"c": "情", "z": "ㄑㄧㄥˊ"}, {"t": "。"}]}, {"id": "v6_6", "type": "v6", "idiomKey": 6, "origNum": 6, "lesson": "第三課", "stem": "小傑擔任遊戲裁判，即使好朋友犯規，他也照規則處理，沒有偏心。可以用哪一個成語來形容小傑？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "傑", "z": "ㄐㄧㄝˊ"}, {"c": "擔", "z": "ㄉㄢ"}, {"c": "任", "z": "ㄖㄣˋ"}, {"c": "遊", "z": "ㄧㄡˊ"}, {"c": "戲", "z": "ㄒㄧˋ"}, {"c": "裁", "z": "ㄘㄞˊ"}, {"c": "判", "z": "ㄆㄢˋ"}, {"t": "，"}, {"c": "即", "z": "ㄐㄧˊ"}, {"c": "使", "z": "ㄕˇ"}, {"c": "好", "z": "ㄏㄠˇ"}, {"c": "朋", "z": "ㄆㄥˊ"}, {"c": "友", "z": "ㄧㄡˇ"}, {"c": "犯", "z": "ㄈㄢˋ"}, {"c": "規", "z": "ㄍㄨㄟ"}, {"t": "，"}, {"c": "他", "z": "ㄊㄚ"}, {"c": "也", "z": "ㄧㄝˇ"}, {"c": "照", "z": "ㄓㄠˋ"}, {"c": "規", "z": "ㄍㄨㄟ"}, {"c": "則", "z": "ㄗㄜˊ"}, {"c": "處", "z": "ㄔㄨˇ"}, {"c": "理", "z": "ㄌㄧˇ"}, {"t": "，"}, {"c": "沒", "z": "ㄇㄟˊ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "偏", "z": "ㄆㄧㄢ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "傑", "z": "ㄐㄧㄝˊ"}, {"t": "？"}], "options": [{"text": "大公無私", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "無", "z": "ㄨˊ"}, {"c": "私", "z": "ㄙ"}]}, {"text": "口是心非", "tokens": [{"c": "口", "z": "ㄎㄡˇ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"c": "非", "z": "ㄈㄟ"}]}, {"text": "手舞足蹈", "tokens": [{"c": "手", "z": "ㄕㄡˇ"}, {"c": "舞", "z": "ㄨˇ"}, {"c": "足", "z": "ㄗㄨˊ"}, {"c": "蹈", "z": "ㄉㄠˇ"}]}, {"text": "走馬看花", "tokens": [{"c": "走", "z": "ㄗㄡˇ"}, {"c": "馬", "z": "ㄇㄚˇ"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "花", "z": "ㄏㄨㄚ"}]}], "answer": "大公無私", "def": "做事公平公正，不偏心。", "defTokens": [{"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "事", "z": "ㄕˋ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "平", "z": "ㄆㄧㄥˊ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "正", "z": "ㄓㄥˋ"}, {"t": "，"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "偏", "z": "ㄆㄧㄢ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"t": "。"}]}, {"id": "v6_7", "type": "v6", "idiomKey": 7, "origNum": 7, "lesson": "第四課", "stem": "小晴想畫畫，弟弟想聽故事，媽媽一邊說故事，一邊讓小晴畫故事中的圖畫，兩人都很開心。可以用哪一個成語來形容媽媽的做法？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "晴", "z": "ㄑㄧㄥˊ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"t": "，"}, {"c": "弟", "z": "ㄉㄧˋ"}, {"c": "弟", "z": "˙ㄉㄧ"}, {"c": "想", "z": "ㄒㄧㄤˇ"}, {"c": "聽", "z": "ㄊㄧㄥ"}, {"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"t": "，"}, {"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "邊", "z": "ㄅㄧㄢ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"t": "，"}, {"c": "一", "z": "ㄧˋ"}, {"c": "邊", "z": "ㄅㄧㄢ"}, {"c": "讓", "z": "ㄖㄤˋ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "晴", "z": "ㄑㄧㄥˊ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"c": "故", "z": "ㄍㄨˋ"}, {"c": "事", "z": "˙ㄕ"}, {"c": "中", "z": "ㄓㄨㄥ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "圖", "z": "ㄊㄨˊ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"t": "，"}, {"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "很", "z": "ㄏㄣˇ"}, {"c": "開", "z": "ㄎㄞ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "媽", "z": "ㄇㄚ"}, {"c": "媽", "z": "˙ㄇㄚ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "法", "z": "ㄈㄚˇ"}, {"t": "？"}], "options": [{"text": "多此一舉", "tokens": [{"c": "多", "z": "ㄉㄨㄛ"}, {"c": "此", "z": "ㄘˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "舉", "z": "ㄐㄩˇ"}]}, {"text": "力爭上游", "tokens": [{"c": "力", "z": "ㄌㄧˋ"}, {"c": "爭", "z": "ㄓㄥ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"c": "游", "z": "ㄧㄡˊ"}]}, {"text": "黑白分明", "tokens": [{"c": "黑", "z": "ㄏㄟ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "分", "z": "ㄈㄣ"}, {"c": "明", "z": "ㄇㄧㄥˊ"}]}, {"text": "兩全其美", "tokens": [{"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "全", "z": "ㄑㄩㄢˊ"}, {"c": "其", "z": "ㄑㄧˊ"}, {"c": "美", "z": "ㄇㄟˇ"}]}], "answer": "兩全其美", "def": "讓雙方都能得到滿意的結果。", "defTokens": [{"c": "讓", "z": "ㄖㄤˋ"}, {"c": "雙", "z": "ㄕㄨㄤ"}, {"c": "方", "z": "ㄈㄤ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "能", "z": "ㄋㄥˊ"}, {"c": "得", "z": "ㄉㄜˊ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "滿", "z": "ㄇㄢˇ"}, {"c": "意", "z": "ㄧˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "結", "z": "ㄐㄧㄝˊ"}, {"c": "果", "z": "ㄍㄨㄛˇ"}, {"t": "。"}]}, {"id": "v6_8", "type": "v6", "idiomKey": 8, "origNum": 8, "lesson": "第四課", "stem": "小花收到期待已久的生日禮物，眼睛笑得彎彎的，臉上露出大大的笑容。可以用哪一個成語來形容小花的樣子？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "花", "z": "ㄏㄨㄚ"}, {"c": "收", "z": "ㄕㄡ"}, {"c": "到", "z": "ㄉㄠˋ"}, {"c": "期", "z": "ㄑㄧˊ"}, {"c": "待", "z": "ㄉㄞˋ"}, {"c": "已", "z": "ㄧˇ"}, {"c": "久", "z": "ㄐㄧㄡˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "生", "z": "ㄕㄥ"}, {"c": "日", "z": "ㄖˋ"}, {"c": "禮", "z": "ㄌㄧˇ"}, {"c": "物", "z": "ㄨˋ"}, {"t": "，"}, {"c": "眼", "z": "ㄧㄢˇ"}, {"c": "睛", "z": "ㄐㄧㄥ"}, {"c": "笑", "z": "ㄒㄧㄠˋ"}, {"c": "得", "z": "˙ㄉㄜ"}, {"c": "彎", "z": "ㄨㄢ"}, {"c": "彎", "z": "ㄨㄢ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"t": "，"}, {"c": "臉", "z": "ㄌㄧㄢˇ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"c": "露", "z": "ㄌㄨˋ"}, {"c": "出", "z": "ㄔㄨ"}, {"c": "大", "z": "ㄉㄚˋ"}, {"c": "大", "z": "ㄉㄚˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "笑", "z": "ㄒㄧㄠˋ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "花", "z": "ㄏㄨㄚ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "樣", "z": "ㄧㄤˋ"}, {"c": "子", "z": "˙ㄗ"}, {"t": "？"}], "options": [{"text": "口是心非", "tokens": [{"c": "口", "z": "ㄎㄡˇ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"c": "非", "z": "ㄈㄟ"}]}, {"text": "眉開眼笑", "tokens": [{"c": "眉", "z": "ㄇㄟˊ"}, {"c": "開", "z": "ㄎㄞ"}, {"c": "眼", "z": "ㄧㄢˇ"}, {"c": "笑", "z": "ㄒㄧㄠˋ"}]}, {"text": "人山人海", "tokens": [{"c": "人", "z": "ㄖㄣˊ"}, {"c": "山", "z": "ㄕㄢ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "海", "z": "ㄏㄞˇ"}]}, {"text": "班門弄斧", "tokens": [{"c": "班", "z": "ㄅㄢ"}, {"c": "門", "z": "ㄇㄣˊ"}, {"c": "弄", "z": "ㄋㄨㄥˋ"}, {"c": "斧", "z": "ㄈㄨˇ"}]}], "answer": "眉開眼笑", "def": "形容非常高興的樣子。", "defTokens": [{"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "非", "z": "ㄈㄟ"}, {"c": "常", "z": "ㄔㄤˊ"}, {"c": "高", "z": "ㄍㄠ"}, {"c": "興", "z": "ㄒㄧㄥˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "樣", "z": "ㄧㄤˋ"}, {"c": "子", "z": "˙ㄗ"}, {"t": "。"}]}, {"id": "v6_9", "type": "v6", "idiomKey": 9, "origNum": 9, "lesson": "第五課", "stem": "才學會畫一朵花的小宇，在教畫畫的老師面前，得意地說自己畫得比老師還厲害。可以用哪一個成語來形容小宇？", "stemTokens": [{"c": "才", "z": "ㄘㄞˊ"}, {"c": "學", "z": "ㄒㄩㄝˊ"}, {"c": "會", "z": "ㄏㄨㄟˋ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "朵", "z": "ㄉㄨㄛˇ"}, {"c": "花", "z": "ㄏㄨㄚ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "宇", "z": "ㄩˇ"}, {"t": "，"}, {"c": "在", "z": "ㄗㄞˋ"}, {"c": "教", "z": "ㄐㄧㄠ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "老", "z": "ㄌㄠˇ"}, {"c": "師", "z": "ㄕ"}, {"c": "面", "z": "ㄇㄧㄢˋ"}, {"c": "前", "z": "ㄑㄧㄢˊ"}, {"t": "，"}, {"c": "得", "z": "ㄉㄜˊ"}, {"c": "意", "z": "ㄧˋ"}, {"c": "地", "z": "˙ㄉㄜ"}, {"c": "說", "z": "ㄕㄨㄛ"}, {"c": "自", "z": "ㄗˋ"}, {"c": "己", "z": "ㄐㄧˇ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"c": "得", "z": "˙ㄉㄜ"}, {"c": "比", "z": "ㄅㄧˇ"}, {"c": "老", "z": "ㄌㄠˇ"}, {"c": "師", "z": "ㄕ"}, {"c": "還", "z": "ㄏㄞˊ"}, {"c": "厲", "z": "ㄌㄧˋ"}, {"c": "害", "z": "ㄏㄞˋ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "宇", "z": "ㄩˇ"}, {"t": "？"}], "options": [{"text": "班門弄斧", "tokens": [{"c": "班", "z": "ㄅㄢ"}, {"c": "門", "z": "ㄇㄣˊ"}, {"c": "弄", "z": "ㄋㄨㄥˋ"}, {"c": "斧", "z": "ㄈㄨˇ"}]}, {"text": "大同小異", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "異", "z": "ㄧˋ"}]}, {"text": "走馬看花", "tokens": [{"c": "走", "z": "ㄗㄡˇ"}, {"c": "馬", "z": "ㄇㄚˇ"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "花", "z": "ㄏㄨㄚ"}]}, {"text": "大公無私", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "公", "z": "ㄍㄨㄥ"}, {"c": "無", "z": "ㄨˊ"}, {"c": "私", "z": "ㄙ"}]}], "answer": "班門弄斧", "def": "在專家面前賣弄自己的本領。", "defTokens": [{"c": "在", "z": "ㄗㄞˋ"}, {"c": "專", "z": "ㄓㄨㄢ"}, {"c": "家", "z": "ㄐㄧㄚ"}, {"c": "面", "z": "ㄇㄧㄢˋ"}, {"c": "前", "z": "ㄑㄧㄢˊ"}, {"c": "賣", "z": "ㄇㄞˋ"}, {"c": "弄", "z": "ㄋㄨㄥˋ"}, {"c": "自", "z": "ㄗˋ"}, {"c": "己", "z": "ㄐㄧˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "本", "z": "ㄅㄣˇ"}, {"c": "領", "z": "ㄌㄧㄥˇ"}, {"t": "。"}]}, {"id": "v6_10", "type": "v6", "idiomKey": 10, "origNum": 10, "lesson": "第五課", "stem": "小文和小美的水壺外形、大小都一樣，只是顏色不同。可以用哪一個成語來形容這兩個水壺？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "文", "z": "ㄨㄣˊ"}, {"c": "和", "z": "ㄏㄢˋ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "美", "z": "ㄇㄟˇ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "水", "z": "ㄕㄨㄟˇ"}, {"c": "壺", "z": "ㄏㄨˊ"}, {"c": "外", "z": "ㄨㄞˋ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"t": "、"}, {"c": "大", "z": "ㄉㄚˋ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "都", "z": "ㄉㄡ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "樣", "z": "ㄧㄤˋ"}, {"t": "，"}, {"c": "只", "z": "ㄓˇ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "顏", "z": "ㄧㄢˊ"}, {"c": "色", "z": "ㄙㄜˋ"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "這", "z": "ㄓㄜˋ"}, {"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "個", "z": "ㄍㄜˋ"}, {"c": "水", "z": "ㄕㄨㄟˇ"}, {"c": "壺", "z": "ㄏㄨˊ"}, {"t": "？"}], "options": [{"text": "兩全其美", "tokens": [{"c": "兩", "z": "ㄌㄧㄤˇ"}, {"c": "全", "z": "ㄑㄩㄢˊ"}, {"c": "其", "z": "ㄑㄧˊ"}, {"c": "美", "z": "ㄇㄟˇ"}]}, {"text": "黑白分明", "tokens": [{"c": "黑", "z": "ㄏㄟ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "分", "z": "ㄈㄣ"}, {"c": "明", "z": "ㄇㄧㄥˊ"}]}, {"text": "多此一舉", "tokens": [{"c": "多", "z": "ㄉㄨㄛ"}, {"c": "此", "z": "ㄘˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "舉", "z": "ㄐㄩˇ"}]}, {"text": "大同小異", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "異", "z": "ㄧˋ"}]}], "answer": "大同小異", "def": "大部分相同，只有一點不同。", "defTokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "部", "z": "ㄅㄨˋ"}, {"c": "分", "z": "ㄈㄣˋ"}, {"c": "相", "z": "ㄒㄧㄤ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"t": "，"}, {"c": "只", "z": "ㄓˇ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "點", "z": "ㄉㄧㄢˇ"}, {"c": "不", "z": "ㄅㄨˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"t": "。"}]}, {"id": "v6_11", "type": "v6", "idiomKey": 11, "origNum": 11, "lesson": "第六課", "stem": "小華知道什麼事是對的、什麼事是錯的，即使是好朋友做錯事，他也能指出來。可以用哪一個成語來形容小華？", "stemTokens": [{"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "華", "z": "ㄏㄨㄚˊ"}, {"c": "知", "z": "ㄓ"}, {"c": "道", "z": "ㄉㄠˋ"}, {"c": "什", "z": "ㄕㄣˊ"}, {"c": "麼", "z": "˙ㄇㄜ"}, {"c": "事", "z": "ㄕˋ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "對", "z": "ㄉㄨㄟˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"t": "、"}, {"c": "什", "z": "ㄕㄣˊ"}, {"c": "麼", "z": "˙ㄇㄜ"}, {"c": "事", "z": "ㄕˋ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "錯", "z": "ㄘㄨㄛˋ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"t": "，"}, {"c": "即", "z": "ㄐㄧˊ"}, {"c": "使", "z": "ㄕˇ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "好", "z": "ㄏㄠˇ"}, {"c": "朋", "z": "ㄆㄥˊ"}, {"c": "友", "z": "ㄧㄡˇ"}, {"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "錯", "z": "ㄘㄨㄛˋ"}, {"c": "事", "z": "ㄕˋ"}, {"t": "，"}, {"c": "他", "z": "ㄊㄚ"}, {"c": "也", "z": "ㄧㄝˇ"}, {"c": "能", "z": "ㄋㄥˊ"}, {"c": "指", "z": "ㄓˇ"}, {"c": "出", "z": "ㄔㄨ"}, {"c": "來", "z": "˙ㄌㄞ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "華", "z": "ㄏㄨㄚˊ"}, {"t": "？"}], "options": [{"text": "力爭上游", "tokens": [{"c": "力", "z": "ㄌㄧˋ"}, {"c": "爭", "z": "ㄓㄥ"}, {"c": "上", "z": "ㄕㄤˋ"}, {"c": "游", "z": "ㄧㄡˊ"}]}, {"text": "黑白分明", "tokens": [{"c": "黑", "z": "ㄏㄟ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "分", "z": "ㄈㄣ"}, {"c": "明", "z": "ㄇㄧㄥˊ"}]}, {"text": "人山人海", "tokens": [{"c": "人", "z": "ㄖㄣˊ"}, {"c": "山", "z": "ㄕㄢ"}, {"c": "人", "z": "ㄖㄣˊ"}, {"c": "海", "z": "ㄏㄞˇ"}]}, {"text": "眉開眼笑", "tokens": [{"c": "眉", "z": "ㄇㄟˊ"}, {"c": "開", "z": "ㄎㄞ"}, {"c": "眼", "z": "ㄧㄢˇ"}, {"c": "笑", "z": "ㄒㄧㄠˋ"}]}], "answer": "黑白分明", "def": "黑白區別清楚，也比喻能分辨是非善惡。", "defTokens": [{"c": "黑", "z": "ㄏㄟ"}, {"c": "白", "z": "ㄅㄞˊ"}, {"c": "區", "z": "ㄑㄩ"}, {"c": "別", "z": "ㄅㄧㄝˊ"}, {"c": "清", "z": "ㄑㄧㄥ"}, {"c": "楚", "z": "ㄔㄨˇ"}, {"t": "，"}, {"c": "也", "z": "ㄧㄝˇ"}, {"c": "比", "z": "ㄅㄧˇ"}, {"c": "喻", "z": "ㄩˋ"}, {"c": "能", "z": "ㄋㄥˊ"}, {"c": "分", "z": "ㄈㄣ"}, {"c": "辨", "z": "ㄅㄧㄢˋ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "非", "z": "ㄈㄟ"}, {"c": "善", "z": "ㄕㄢˋ"}, {"c": "惡", "z": "ㄜˋ"}, {"t": "。"}]}, {"id": "v6_12", "type": "v6", "idiomKey": 12, "origNum": 12, "lesson": "第六課", "stem": "參觀美術館時，小安匆匆走過每一幅畫，沒有停下來仔細欣賞。可以用哪一個成語來形容小安的做法？", "stemTokens": [{"c": "參", "z": "ㄘㄢ"}, {"c": "觀", "z": "ㄍㄨㄢ"}, {"c": "美", "z": "ㄇㄟˇ"}, {"c": "術", "z": "ㄕㄨˋ"}, {"c": "館", "z": "ㄍㄨㄢˇ"}, {"c": "時", "z": "ㄕˊ"}, {"t": "，"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "安", "z": "ㄢ"}, {"c": "匆", "z": "ㄘㄨㄥ"}, {"c": "匆", "z": "ㄘㄨㄥ"}, {"c": "走", "z": "ㄗㄡˇ"}, {"c": "過", "z": "ㄍㄨㄛˋ"}, {"c": "每", "z": "ㄇㄟˇ"}, {"c": "一", "z": "ㄧˋ"}, {"c": "幅", "z": "ㄈㄨˊ"}, {"c": "畫", "z": "ㄏㄨㄚˋ"}, {"t": "，"}, {"c": "沒", "z": "ㄇㄟˊ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "停", "z": "ㄊㄧㄥˊ"}, {"c": "下", "z": "ㄒㄧㄚˋ"}, {"c": "來", "z": "˙ㄌㄞ"}, {"c": "仔", "z": "ㄗˇ"}, {"c": "細", "z": "ㄒㄧˋ"}, {"c": "欣", "z": "ㄒㄧㄣ"}, {"c": "賞", "z": "ㄕㄤˇ"}, {"t": "。"}, {"c": "可", "z": "ㄎㄜˇ"}, {"c": "以", "z": "ㄧˇ"}, {"c": "用", "z": "ㄩㄥˋ"}, {"c": "哪", "z": "ㄋㄚˇ"}, {"c": "一", "z": "ㄧˊ"}, {"c": "個", "z": "˙ㄍㄜ"}, {"c": "成", "z": "ㄔㄥˊ"}, {"c": "語", "z": "ㄩˇ"}, {"c": "來", "z": "ㄌㄞˊ"}, {"c": "形", "z": "ㄒㄧㄥˊ"}, {"c": "容", "z": "ㄖㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "安", "z": "ㄢ"}, {"c": "的", "z": "˙ㄉㄜ"}, {"c": "做", "z": "ㄗㄨㄛˋ"}, {"c": "法", "z": "ㄈㄚˇ"}, {"t": "？"}], "options": [{"text": "大同小異", "tokens": [{"c": "大", "z": "ㄉㄚˋ"}, {"c": "同", "z": "ㄊㄨㄥˊ"}, {"c": "小", "z": "ㄒㄧㄠˇ"}, {"c": "異", "z": "ㄧˋ"}]}, {"text": "手舞足蹈", "tokens": [{"c": "手", "z": "ㄕㄡˇ"}, {"c": "舞", "z": "ㄨˇ"}, {"c": "足", "z": "ㄗㄨˊ"}, {"c": "蹈", "z": "ㄉㄠˇ"}]}, {"text": "走馬看花", "tokens": [{"c": "走", "z": "ㄗㄡˇ"}, {"c": "馬", "z": "ㄇㄚˇ"}, {"c": "看", "z": "ㄎㄢˋ"}, {"c": "花", "z": "ㄏㄨㄚ"}]}, {"text": "口是心非", "tokens": [{"c": "口", "z": "ㄎㄡˇ"}, {"c": "是", "z": "ㄕˋ"}, {"c": "心", "z": "ㄒㄧㄣ"}, {"c": "非", "z": "ㄈㄟ"}]}], "answer": "走馬看花", "def": "匆匆忙忙地觀看，沒有仔細了解。", "defTokens": [{"c": "匆", "z": "ㄘㄨㄥ"}, {"c": "匆", "z": "ㄘㄨㄥ"}, {"c": "忙", "z": "ㄇㄤˊ"}, {"c": "忙", "z": "ㄇㄤˊ"}, {"c": "地", "z": "˙ㄉㄜ"}, {"c": "觀", "z": "ㄍㄨㄢ"}, {"c": "看", "z": "ㄎㄢˋ"}, {"t": "，"}, {"c": "沒", "z": "ㄇㄟˊ"}, {"c": "有", "z": "ㄧㄡˇ"}, {"c": "仔", "z": "ㄗˇ"}, {"c": "細", "z": "ㄒㄧˋ"}, {"c": "了", "z": "ㄌㄧㄠˇ"}, {"c": "解", "z": "ㄐㄧㄝˇ"}, {"t": "。"}]}]};
+
+// ==================== STATE & PERSISTENCE ====================
+const STORE_KEY = 'g1_cn_final_review_v1';
+
+function defaultState() {
+  return {
+    stars: 0,
+    // Unit 1 pools (unused question IDs per scope)
+    u1Pools: { s1: [], s2: [], s3: [], all: [] },
+    u1DoneInAll: [],
+    u1Prefs: { scope: 'all', size: 5, dir: 'orig', mode: 'choice' },
+    // Unit 2 stamped completions
+    u2Done: {},
+    u2Mode: 'blocks',
+    // Unit 3 pools
+    u3Pools: { v5: [], v6: [], mixRounds: [], mixRoundIdx: 0 },
+    u3Prefs: { scope: 'mix', mode: 'choice' },
+    // Wrong book: { [key]: { kind:'u1'|'v5'|'v6', id, dir?, addedAt } }
+    wrongBook: {},
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const def = defaultState();
+    return {
+      ...def,
+      ...parsed,
+      u1Pools: { ...def.u1Pools, ...(parsed.u1Pools || {}) },
+      u1Prefs: { ...def.u1Prefs, ...(parsed.u1Prefs || {}) },
+      u2Done: parsed.u2Done || {},
+      u3Pools: { ...def.u3Pools, ...(parsed.u3Pools || {}) },
+      u3Prefs: { ...def.u3Prefs, ...(parsed.u3Prefs || {}) },
+      wrongBook: parsed.wrongBook || {},
+    };
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ==================== RIGHT-SIDE VERTICAL ZHUYIN RENDERING ====================
+function splitZhuyin(zy) {
+  if (!zy) return { neutral: false, syms: [], tone: '' };
+  let s = zy;
+  let neutral = false;
+  if (s.startsWith('˙')) { neutral = true; s = s.slice(1); }
+  if (s.endsWith('˙')) { neutral = true; s = s.slice(0, -1); }
+  let tone = '';
+  const last = s.slice(-1);
+  if (last === 'ˊ' || last === 'ˇ' || last === 'ˋ') {
+    tone = last;
+    s = s.slice(0, -1);
+  }
+  return { neutral, syms: Array.from(s), tone };
+}
+
+function renderZyHtml(ch, zy, hideZy = false) {
+  if (!zy || hideZy) {
+    return `<span class="zy-token"><span class="hz">${esc(ch)}</span></span>`;
+  }
+  const p = splitZhuyin(zy);
+  const neutralHtml = p.neutral ? `<span class="zy-neutral">˙</span>` : '';
+  const symsHtml = p.syms.map(x => `<span class="zy-sym">${esc(x)}</span>`).join('');
+  const toneHtml = p.tone ? `<span class="zy-tone">${esc(p.tone)}</span>` : '';
+  return `<span class="zy-token"><span class="hz">${esc(ch)}</span><span class="zy-box${p.tone ? ' has-tone' : ''}">${neutralHtml}<span class="zy-stack">${symsHtml}${toneHtml}</span></span></span>`;
+}
+
+function renderZyInlineOnly(zy) {
+  const p = splitZhuyin(zy);
+  const neutralHtml = p.neutral ? `<span class="zy-neutral">˙</span>` : '';
+  const symsHtml = p.syms.map(x => `<span class="zy-sym">${esc(x)}</span>`).join('');
+  const toneHtml = p.tone ? `<span class="zy-tone">${esc(p.tone)}</span>` : '';
+  return `<span class="zy-token"><span class="zy-box${p.tone ? ' has-tone' : ''}" style="margin-left:0">${neutralHtml}<span class="zy-stack">${symsHtml}${toneHtml}</span></span></span>`;
+}
+
+function renderZyBig(zy, fontSizePx = 30) {
+  const p = splitZhuyin(zy);
+  const neutralHtml = p.neutral ? `<span class="zb-neutral">˙</span>` : '';
+  const symsHtml = p.syms.map(x => `<span class="zb-sym">${esc(x)}</span>`).join('');
+  const toneHtml = p.tone ? `<span class="zb-tone">${esc(p.tone)}</span>` : '';
+  return `<span class="zy-big${p.tone ? ' has-tone' : ''}" style="font-size:${fontSizePx}px">${neutralHtml}<span class="zb-stack">${symsHtml}${toneHtml}</span></span>`;
+}
+
+function renderTokensLine(tokens, hideSet = null) {
+  let html = '<span class="zy-line">';
+  for (const tk of tokens) {
+    if (tk.t !== undefined) {
+      html += `<span class="zy-punct">${esc(tk.t)}</span>`;
+    } else {
+      const hide = hideSet ? hideSet.has(tk.c) : false;
+      html += renderZyHtml(tk.c, tk.z, hide);
+    }
+  }
+  html += '</span>';
+  return html;
+}
+
+// ==================== GLOBAL NAVIGATION ====================
+let activeView = 'home';
+let isWrongPracticeMode = false;
+let wrongPracticeQueue = [];
+let wrongPracticeIdx = 0;
+
+function updateHeaderStats() {
+  const wc = Object.keys(state.wrongBook).length;
+  document.getElementById('starCount').textContent = state.stars;
+  document.getElementById('wrongBadge').textContent = wc;
+  document.getElementById('homeWrongBadge').textContent = wc;
+  document.getElementById('homeStars').textContent = state.stars;
+
+  // Unit 1 progress (out of 15 in all pool)
+  const u1Done = state.u1DoneInAll.length;
+  document.getElementById('homeU1Done').textContent = `${u1Done}/15`;
+  document.getElementById('barU1').style.width = `${Math.min(100, (u1Done / 15) * 100)}%`;
+  document.getElementById('txtU1').textContent = `混考水池 ${u1Done} / 15`;
+
+  // Unit 2 progress
+  const u2Done = Object.keys(state.u2Done).filter(k => state.u2Done[k]).length;
+  document.getElementById('homeU2Done').textContent = `${u2Done}/5`;
+  document.getElementById('barU2').style.width = `${(u2Done / 5) * 100}%`;
+  document.getElementById('txtU2').textContent = `已完成 ${u2Done} / 5 句型`;
+
+  // Unit 3 progress (24 total in mix schedule)
+  const u3Done = Math.min(24, (state.u3Pools.mixRoundIdx || 0) * 6);
+  document.getElementById('homeU3Done').textContent = `${u3Done}/24`;
+  document.getElementById('barU3').style.width = `${(u3Done / 24) * 100}%`;
+  document.getElementById('txtU3').textContent = `混考水池 ${u3Done} / 24`;
+}
+
+function showView(name, title) {
+  activeView = name;
+  ['viewHome','viewU1','viewU2','viewU3','viewWrong'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+  const map = { home:'viewHome', u1:'viewU1', u2:'viewU2', u3:'viewU3', wrong:'viewWrong' };
+  document.getElementById(map[name]).classList.remove('hidden');
+  document.getElementById('btnHome').classList.toggle('hidden', name === 'home');
+  document.getElementById('topTitle').textContent = title || '一上國語期末考複習樂園';
+  updateHeaderStats();
+}
+
+function goHome() {
+  isWrongPracticeMode = false;
+  showView('home', '一上國語期末考複習樂園');
+}
+
+function awardStars(n) {
+  state.stars += n;
+  saveState();
+  updateHeaderStats();
+}
+
+// ==================== HANDWRITING CANVAS CONTROLLER ====================
+class HandwritePad {
+  constructor(canvas, kind = 'hz', opts = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.kind = kind; // 'hz' | 'zy' | 'vert'
+    this.strokes = []; // array of strokes, each stroke = [{x:0..1, y:0..1}]
+    this.drawing = false;
+    this.activePointerId = null;
+    this.strokeWidth = opts.strokeWidth || 6;
+    this.color = opts.color || '#332A24';
+    this.bindEvents();
+    this.resize();
+  }
+
+  bindEvents() {
+    const c = this.canvas;
+    const getPos = (e) => {
+      const r = c.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
+        y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
+      };
+    };
+    c.addEventListener('pointerdown', (e) => {
+      if (this.activePointerId !== null) return;
+      e.preventDefault();
+      this.activePointerId = e.pointerId;
+      try { c.setPointerCapture(e.pointerId); } catch (_) {}
+      window._lastHandwritePad = this;
+      this.drawing = true;
+      const p = getPos(e);
+      this.strokes.push([p]);
+      this.redraw();
+    });
+    c.addEventListener('pointermove', (e) => {
+      if (!this.drawing || e.pointerId !== this.activePointerId) return;
+      e.preventDefault();
+      const p = getPos(e);
+      this.strokes[this.strokes.length - 1].push(p);
+      this.redraw();
+    });
+    const end = (e) => {
+      if (e.pointerId !== this.activePointerId) return;
+      this.drawing = false;
+      this.activePointerId = null;
+    };
+    c.addEventListener('pointerup', end);
+    c.addEventListener('pointercancel', end);
+  }
+
+  resize() {
+    const rect = this.canvas.parentElement.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    this.w = rect.width;
+    this.h = rect.height;
+    this.canvas.width = Math.round(rect.width * dpr);
+    this.canvas.height = Math.round(rect.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.redraw();
+  }
+
+  drawGuide() {
+    const { ctx, w, h } = this;
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    if (this.kind === 'hz') {
+      ctx.strokeStyle = '#F0C7BE';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([7, 6]);
+      // Crosshairs (田字格)
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+      ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+      ctx.stroke();
+      // Subtle outer inner frame
+      ctx.strokeStyle = '#F6DDD6';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(w, h);
+      ctx.moveTo(w, 0); ctx.lineTo(0, h);
+      ctx.stroke();
+    } else if (this.kind === 'zy') {
+      // Zhuyin vertical box guide: top neutral-dot zone, symbol stack center, right tone zone
+      ctx.fillStyle = 'rgba(207, 234, 255, 0.25)';
+      ctx.fillRect(w * 0.68, 0, w * 0.32, h);
+      ctx.strokeStyle = '#C9E1F5';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(w * 0.68, 0); ctx.lineTo(w * 0.68, h);
+      ctx.moveTo(0, h * 0.16); ctx.lineTo(w * 0.68, h * 0.16);
+      ctx.moveTo(0, h * 0.44); ctx.lineTo(w * 0.68, h * 0.44);
+      ctx.moveTo(0, h * 0.72); ctx.lineTo(w * 0.68, h * 0.72);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#9BBAD4';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('輕聲˙', w * 0.34, 15);
+      ctx.fillText('聲調', w * 0.84, 15);
+    } else if (this.kind === 'vert') {
+      // Subtle vertical center line for sentence writing
+      ctx.strokeStyle = '#F0DFCA';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(w * 0.42, 6); ctx.lineTo(w * 0.42, h - 6);
+      ctx.moveTo(w * 0.76, 6); ctx.lineTo(w * 0.76, h - 6);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  redraw() {
+    if (!this.w) return;
+    this.drawGuide();
+    const { ctx, w, h } = this;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = this.color;
+    ctx.lineWidth = this.strokeWidth;
+    for (const s of this.strokes) {
+      if (s.length === 0) continue;
+      ctx.beginPath();
+      if (s.length === 1) {
+        ctx.arc(s[0].x * w, s[0].y * h, this.strokeWidth * 0.45, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      } else {
+        ctx.moveTo(s[0].x * w, s[0].y * h);
+        for (let i = 1; i < s.length; i++) {
+          ctx.lineTo(s[i].x * w, s[i].y * h);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  undo() {
+    if (this.strokes.length) { this.strokes.pop(); this.redraw(); }
+  }
+  clear() {
+    this.strokes = [];
+    this.redraw();
+  }
+  hasInk() {
+    return this.strokes.length > 0;
+  }
+}
+
+let activePads = [];
+window.addEventListener('resize', () => {
+  activePads.forEach(p => { if (p && p.canvas && document.body.contains(p.canvas)) p.resize(); });
+});
+
+// ==================== UNIT 1: 國字與注音 (15大題) ====================
+let u1Session = {
+  queue: [],       // array of question objects
+  qIdx: 0,
+  blankModes: {},  // { [blankNum]: 'hz'|'zy' }
+  blankStatus: {}, // { [blankNum]: { state:'pending'|'ok'|'wrong', chosen:null } }
+  blankOpts: {},   // { [blankNum]: [4 shuffled opts] }
+  activeBlank: 1,
+  revealed: false, // for write mode
+  roundRightQ: 0,
+  roundWrongQ: 0,
+  currentQHadWrong: false,
+  currentQRecorded: false,
+  autoTimer: null,
+};
+
+function getU1ItemById(id) {
+  return DATA.unit1.find(x => x.id === id);
+}
+
+function u1EnsurePool(scope) {
+  if (!state.u1Pools[scope] || state.u1Pools[scope].length === 0) {
+    const ids = (scope === 'all' ? DATA.unit1 : DATA.unit1.filter(q => q.sheet === scope)).map(q => q.id);
+    state.u1Pools[scope] = shuffle(ids);
+    if (scope === 'all') state.u1DoneInAll = [];
+    saveState();
+  }
+}
+
+function openUnit1(customQueue = null) {
+  isWrongPracticeMode = !!customQueue;
+  showView('u1', customQueue ? '錯題重練：國字與注音' : '國字與注音（一）～（三）');
+  if (customQueue) {
+    document.getElementById('u1ScopeGroup').classList.add('hidden');
+    document.getElementById('u1SizeGroup').classList.add('hidden');
+    u1Session.queue = customQueue;
+    u1Session.qIdx = 0;
+    u1Session.roundRightQ = 0;
+    u1Session.roundWrongQ = 0;
+    u1SyncControlUI();
+    u1LoadQuestion();
+  } else {
+    document.getElementById('u1ScopeGroup').classList.remove('hidden');
+    u1SyncControlUI();
+    u1StartNewRound();
+  }
+}
+
+function u1SyncControlUI() {
+  const { scope, size, dir, mode } = state.u1Prefs;
+  document.querySelectorAll('#u1ScopeGroup .pill-btn').forEach(b => b.classList.toggle('active-peach', b.dataset.val === scope));
+  document.querySelectorAll('#u1SizeGroup .pill-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.val) === size));
+  document.getElementById('u1SizeGroup').classList.toggle('hidden', isWrongPracticeMode || scope !== 'all');
+  document.querySelectorAll('#u1DirGroup .pill-btn').forEach(b => b.classList.toggle('active-sky', b.dataset.val === dir));
+  document.querySelectorAll('#u1ModeGroup .pill-btn').forEach(b => b.classList.toggle('active-mint', b.dataset.val === mode));
+
+  if (isWrongPracticeMode) {
+    document.getElementById('u1PoolText').textContent = `錯題重練`;
+  } else if (scope === 'all') {
+    const rem = state.u1Pools.all.length;
+    document.getElementById('u1PoolText').textContent = `混考水池剩 ${rem}/15 題`;
+  } else {
+    const label = { s1:'卷(一)', s2:'卷(二)', s3:'卷(三)' }[scope];
+    document.getElementById('u1PoolText').textContent = `${label} 完整 5 題`;
+  }
+}
+
+function u1SetScope(scope) {
+  state.u1Prefs.scope = scope;
+  saveState();
+  u1SyncControlUI();
+  u1StartNewRound();
+}
+
+function u1SetSize(size) {
+  state.u1Prefs.size = size;
+  saveState();
+  u1SyncControlUI();
+  u1StartNewRound();
+}
+
+function u1SetDir(dir) {
+  state.u1Prefs.dir = dir;
+  saveState();
+  u1SyncControlUI();
+  // Re-build current question directions immediately so the toggle works live!
+  if (u1Session.queue.length) {
+    u1LoadQuestion();
+  }
+}
+
+function u1SetMode(mode) {
+  state.u1Prefs.mode = mode;
+  saveState();
+  u1SyncControlUI();
+  if (u1Session.queue.length) {
+    u1Session.revealed = false;
+    u1RenderAnswerPad();
+  }
+}
+
+function u1ResetPool() {
+  if (isWrongPracticeMode) return;
+  const scope = state.u1Prefs.scope;
+  const ids = (scope === 'all' ? DATA.unit1 : DATA.unit1.filter(q => q.sheet === scope)).map(q => q.id);
+  state.u1Pools[scope] = shuffle(ids);
+  if (scope === 'all') state.u1DoneInAll = [];
+  saveState();
+  showToast('已重新洗牌水池囉！');
+  u1StartNewRound();
+}
+
+function u1StartNewRound() {
+  clearTimeout(u1Session.autoTimer);
+  const { scope, size } = state.u1Prefs;
+  u1EnsurePool(scope);
+  const pool = state.u1Pools[scope];
+  const take = scope === 'all' ? Math.min(size, pool.length) : pool.length;
+  const chosenIds = pool.slice(0, take);
+  if (scope === 'all' && pool.length < size && pool.length > 0) {
+    showToast(`水池最後 ${pool.length} 題，寫完自動重新補滿！`);
+  }
+  u1Session.queue = chosenIds.map(id => getU1ItemById(id));
+  u1Session.qIdx = 0;
+  u1Session.roundRightQ = 0;
+  u1Session.roundWrongQ = 0;
+  u1SyncControlUI();
+  u1LoadQuestion();
+}
+
+function u1LoadQuestion() {
+  clearTimeout(u1Session.autoTimer);
+  const q = u1Session.queue[u1Session.qIdx];
+  if (!q) return;
+  const dir = state.u1Prefs.dir;
+  u1Session.blankModes = {};
+  u1Session.blankStatus = {};
+  u1Session.blankOpts = {};
+  u1Session.activeBlank = 1;
+  u1Session.revealed = false;
+  u1Session.currentQHadWrong = false;
+  u1Session.currentQRecorded = false;
+
+  for (const tk of q.tokens) {
+    if (tk.b) {
+      let m = tk.orig;
+      if (dir === 'rev') m = tk.orig === 'hz' ? 'zy' : 'hz';
+      else if (dir === 'mix') m = Math.random() < 0.5 ? 'hz' : 'zy';
+      u1Session.blankModes[tk.b] = m;
+      u1Session.blankStatus[tk.b] = { state: 'pending', chosen: null };
+      u1Session.blankOpts[tk.b] = shuffle(m === 'hz' ? tk.ohz : tk.ozy);
+    }
+  }
+
+  document.getElementById('u1SheetTag').textContent = `${q.sheetLabel} 第 ${q.qnum} 題`;
+  document.getElementById('u1RoundProgress').textContent = `回合 ${u1Session.qIdx + 1} / ${u1Session.queue.length}`;
+  document.getElementById('u1BlankCountLabel').textContent = `本題共 ${q.blankCount} 格`;
+  u1RenderSentence();
+  u1RenderAnswerPad();
+}
+
+function u1FocusBlank(bNum) {
+  clearTimeout(u1Session.autoTimer);
+  u1Session.activeBlank = bNum;
+  u1Session.revealed = false;
+  u1RenderSentence();
+  u1RenderAnswerPad();
+}
+
+function u1GetNoSpoilerSet(q) {
+  // If any blank is currently tested as 'zy', hide zhuyin on identical plain characters in the same sentence
+  const s = new Set();
+  for (const tk of q.tokens) {
+    if (tk.b && u1Session.blankModes[tk.b] === 'zy') {
+      s.add(tk.c);
+    }
+  }
+  return s;
+}
+
+function u1RenderSentence() {
+  const q = u1Session.queue[u1Session.qIdx];
+  const noSpoiler = u1GetNoSpoilerSet(q);
+  let html = '<span class="zy-line">';
+  for (const tk of q.tokens) {
+    if (tk.t !== undefined) {
+      html += `<span class="zy-punct">${esc(tk.t)}</span>`;
+    } else if (tk.b) {
+      const m = u1Session.blankModes[tk.b];
+      const st = u1Session.blankStatus[tk.b];
+      const isAct = tk.b === u1Session.activeBlank;
+      const cls = `s-blank ${isAct ? 'active' : ''} ${st.state === 'ok' ? 'ok' : st.state === 'wrong' ? 'wrong' : ''} ${m === 'zy' ? 'mode-zy' : ''}`;
+      let inner = '';
+      if (m === 'hz') {
+        if (st.state === 'pending') {
+          inner = `<span class="q-mark">？</span>`;
+        } else {
+          inner = `<span class="zy-solved-hz">${esc(tk.c)}</span>`;
+        }
+        // Attach right-side zhuyin clue outside/inside!
+        const p = splitZhuyin(tk.z);
+        const neutralHtml = p.neutral ? `<span class="zy-neutral">˙</span>` : '';
+        const symsHtml = p.syms.map(x => `<span class="zy-sym">${esc(x)}</span>`).join('');
+        const toneHtml = p.tone ? `<span class="zy-tone">${esc(p.tone)}</span>` : '';
+        html += `<span class="zy-token"><span class="${cls}" onclick="u1FocusBlank(${tk.b})"><span class="b-num">${tk.b}</span>${inner}</span><span class="zy-box${p.tone ? ' has-tone' : ''}" style="color:${isAct ? '#B57000' : '#5C4E45'};font-weight:800;">${neutralHtml}<span class="zy-stack">${symsHtml}${toneHtml}</span></span></span>`;
+      } else {
+        // Testing Zhuyin (Hanzi given!)
+        if (st.state === 'pending') {
+          inner = `<span class="hz">${esc(tk.c)}</span><span class="zy-qbox">?</span>`;
+        } else {
+          const p = splitZhuyin(tk.z);
+          const neutralHtml = p.neutral ? `<span class="zy-neutral">˙</span>` : '';
+          const symsHtml = p.syms.map(x => `<span class="zy-sym">${esc(x)}</span>`).join('');
+          const toneHtml = p.tone ? `<span class="zy-tone">${esc(p.tone)}</span>` : '';
+          inner = `<span class="hz">${esc(tk.c)}</span><span class="zy-box${p.tone ? ' has-tone' : ''}" style="color:${st.state === 'ok' ? '#226B4D' : '#B5432F'};font-weight:900;">${neutralHtml}<span class="zy-stack">${symsHtml}${toneHtml}</span></span>`;
+        }
+        html += `<span class="${cls}" onclick="u1FocusBlank(${tk.b})"><span class="b-num">${tk.b}</span>${inner}</span>`;
+      }
+    } else {
+      html += renderZyHtml(tk.c, tk.z, noSpoiler.has(tk.c));
+    }
+  }
+  html += '</span>';
+  document.getElementById('u1SentenceBody').innerHTML = html;
+
+  // Dots strip
+  let dots = '<span style="font-size:0.84rem;font-weight:800;color:var(--ink-soft);">跳格：</span>';
+  for (let i = 1; i <= q.blankCount; i++) {
+    const st = u1Session.blankStatus[i];
+    const icon = st.state === 'ok' ? '○' : st.state === 'wrong' ? '✗' : '';
+    dots += `<button class="b-dot ${i === u1Session.activeBlank ? 'active' : ''} ${st.state}" onclick="u1FocusBlank(${i})">${i}${icon ? ' ' + icon : ''}</button>`;
+  }
+  document.getElementById('u1DotsStrip').innerHTML = dots;
+}
+
+function u1FindBlankToken(q, bNum) {
+  return q.tokens.find(t => t.b === bNum);
+}
+
+function u1AllBlanksDone(q) {
+  for (let i = 1; i <= q.blankCount; i++) {
+    if (u1Session.blankStatus[i].state === 'pending') return false;
+  }
+  return true;
+}
+
+function u1FindNextPending(q, from) {
+  for (let i = from + 1; i <= q.blankCount; i++) {
+    if (u1Session.blankStatus[i].state === 'pending') return i;
+  }
+  for (let i = 1; i < from; i++) {
+    if (u1Session.blankStatus[i].state === 'pending') return i;
+  }
+  return null;
+}
+
+function u1RenderAnswerPad() {
+  const q = u1Session.queue[u1Session.qIdx];
+  const tk = u1FindBlankToken(q, u1Session.activeBlank);
+  const m = u1Session.blankModes[tk.b];
+  const st = u1Session.blankStatus[tk.b];
+  const mode = state.u1Prefs.mode;
+
+  // Clue banner
+  const clueHtml = m === 'hz'
+    ? `<div class="clue-target-box">${renderZyBig(tk.z, 26)}</div>
+       <div class="clue-label">
+         <span class="clue-type-tag hz">第 ${tk.b} / ${q.blankCount} 格 · 寫國字</span>
+         <span style="font-size:0.95rem;font-weight:800;">看注音${mode === 'choice' ? '選正確的國字' : '寫出這個國字'}</span>
+       </div>`
+    : `<div class="clue-target-box"><span class="clue-target-hz">${esc(tk.c)}</span></div>
+       <div class="clue-label">
+         <span class="clue-type-tag zy">第 ${tk.b} / ${q.blankCount} 格 · 寫注音</span>
+         <span style="font-size:0.95rem;font-weight:800;">看國字${mode === 'choice' ? '選正確的注音' : '寫出正確注音'}</span>
+       </div>`;
+  document.getElementById('u1ClueBanner').innerHTML = clueHtml;
+
+  const choiceArea = document.getElementById('u1ChoiceArea');
+  const writeArea = document.getElementById('u1WriteArea');
+  const fb = document.getElementById('u1Feedback');
+  const nextBtn = document.getElementById('u1NextBtn');
+  activePads = [];
+
+  if (mode === 'choice') {
+    choiceArea.classList.remove('hidden');
+    writeArea.classList.add('hidden');
+    const opts = u1Session.blankOpts[tk.b];
+    const correctAns = m === 'hz' ? tk.c : tk.z;
+    choiceArea.innerHTML = opts.map((opt, idx) => {
+      let c = 'opt-btn';
+      let stamp = '';
+      if (st.state !== 'pending') {
+        if (opt === correctAns) {
+          c += ' opt-correct';
+          stamp = '<span class="stamp-mark">○</span>';
+        } else if (opt === st.chosen) {
+          c += ' opt-wrong';
+          stamp = '<span class="stamp-mark">✗</span>';
+        }
+      }
+      const content = m === 'hz'
+        ? `<span class="opt-hz">${esc(opt)}</span>`
+        : renderZyBig(opt, 28);
+      return `<button class="${c}" ${st.state !== 'pending' ? 'disabled' : ''} onclick="u1PickOption(${idx})">${content}${stamp}</button>`;
+    }).join('');
+  } else {
+    choiceArea.classList.add('hidden');
+    writeArea.classList.remove('hidden');
+    const padClass = m === 'hz' ? 'pad-wrap tianzige' : 'pad-wrap zy-pad';
+    const ansHtml = m === 'hz'
+      ? `<span class="ans-hz">${esc(tk.c)}</span>`
+      : renderZyBig(tk.z, 34);
+    writeArea.innerHTML = `
+      <div class="canvas-row">
+        <div class="${padClass}">
+          <span class="pad-badge-label">${m === 'hz' ? '田字格手寫' : '直式注音格'}</span>
+          <canvas id="u1PadCanvas"></canvas>
+        </div>
+        ${u1Session.revealed ? `<div class="pad-reveal-ans"><span class="ans-lbl">正確答案</span>${ansHtml}</div>` : ''}
+      </div>
+      <div class="pad-tools">
+        <button class="tool-btn" onclick="activePads[0] && activePads[0].undo()">↩ 復原</button>
+        <button class="tool-btn" onclick="activePads[0] && activePads[0].clear()">🗑 清除</button>
+        ${!u1Session.revealed && st.state === 'pending' ? `<button class="tool-btn primary" onclick="u1RevealWrite()">👀 看答案</button>` : ''}
+        ${u1Session.revealed && st.state === 'pending' ? `
+          <button class="tool-btn good" onclick="u1GradeWrite(true)">我寫對了！ ○</button>
+          <button class="tool-btn retry" onclick="u1GradeWrite(false)">再練一次 △</button>
+        ` : ''}
+      </div>
+    `;
+    const canvas = document.getElementById('u1PadCanvas');
+    requestAnimationFrame(() => {
+      activePads = [new HandwritePad(canvas, m === 'hz' ? 'hz' : 'zy')];
+    });
+  }
+
+  // Feedback & Next button
+  if (u1AllBlanksDone(q)) {
+    const okCount = Object.values(u1Session.blankStatus).filter(s => s.state === 'ok').length;
+    if (okCount === q.blankCount) {
+      fb.className = 'feedback-msg ok';
+      fb.textContent = `🎉 太棒了！本題 ${okCount}/${q.blankCount} 全對！`;
+    } else {
+      fb.className = 'feedback-msg wrong';
+      fb.textContent = `完成！${okCount}/${q.blankCount} 答對，錯題已收進錯題本`;
+    }
+    nextBtn.classList.remove('hidden');
+    nextBtn.className = 'btn-next-big';
+    nextBtn.textContent = u1Session.qIdx < u1Session.queue.length - 1 ? '下一題 →' : '看回合結果 ★';
+  } else if (st.state === 'ok') {
+    fb.className = 'feedback-msg ok';
+    fb.textContent = '○ 答對了！真厲害！';
+    nextBtn.classList.remove('hidden');
+    nextBtn.className = 'btn-next-big';
+    nextBtn.textContent = '下一格 →';
+  } else if (st.state === 'wrong') {
+    fb.className = 'feedback-msg wrong';
+    fb.textContent = `答案是「${m === 'hz' ? tk.c : tk.z}」，記得看清楚喔`;
+    nextBtn.classList.remove('hidden');
+    nextBtn.className = 'btn-next-big amber';
+    nextBtn.textContent = '下一格 →';
+  } else {
+    fb.className = 'feedback-msg';
+    fb.textContent = mode === 'choice' ? '點選正確的答案！' : '寫好後按「看答案」對一下喔';
+    nextBtn.classList.add('hidden');
+  }
+}
+
+function u1PickOption(idx) {
+  const q = u1Session.queue[u1Session.qIdx];
+  const tk = u1FindBlankToken(q, u1Session.activeBlank);
+  const m = u1Session.blankModes[tk.b];
+  const picked = u1Session.blankOpts[tk.b][idx];
+  const correctAns = m === 'hz' ? tk.c : tk.z;
+  u1RecordBlankResult(q, tk, picked === correctAns, picked);
+}
+
+function u1RevealWrite() {
+  u1Session.revealed = true;
+  u1RenderAnswerPad();
+}
+
+function u1GradeWrite(isOk) {
+  const q = u1Session.queue[u1Session.qIdx];
+  const tk = u1FindBlankToken(q, u1Session.activeBlank);
+  u1RecordBlankResult(q, tk, isOk, isOk ? (u1Session.blankModes[tk.b] === 'hz' ? tk.c : tk.z) : 'retry');
+}
+
+function u1RecordBlankResult(q, tk, isOk, chosen) {
+  u1Session.blankStatus[tk.b] = { state: isOk ? 'ok' : 'wrong', chosen };
+  if (!isOk) u1Session.currentQHadWrong = true;
+  u1RenderSentence();
+  u1RenderAnswerPad();
+
+  if (u1AllBlanksDone(q)) {
+    u1FinalizeQuestion(q);
+  } else if (isOk) {
+    // Auto advance after short happy pause
+    const nxt = u1FindNextPending(q, tk.b);
+    if (nxt !== null) {
+      clearTimeout(u1Session.autoTimer);
+      u1Session.autoTimer = setTimeout(() => {
+        if (activeView === 'u1' && u1Session.queue[u1Session.qIdx]?.id === q.id && u1Session.blankStatus[nxt]?.state === 'pending') {
+          u1FocusBlank(nxt);
+        }
+      }, 600);
+    }
+  }
+}
+
+function u1FinalizeQuestion(q) {
+  if (u1Session.currentQRecorded) return;
+  u1Session.currentQRecorded = true;
+  if (!u1Session.currentQHadWrong) {
+    u1Session.roundRightQ++;
+    awardStars(1);
+    if (isWrongPracticeMode) {
+      delete state.wrongBook[`u1:${q.id}`];
+      saveState();
+      showToast('🎉 錯題畢業囉！+1⭐');
+    }
+  } else {
+    u1Session.roundWrongQ++;
+    state.wrongBook[`u1:${q.id}`] = { kind: 'u1', id: q.id, addedAt: Date.now() };
+    saveState();
+  }
+  updateHeaderStats();
+}
+
+function u1NextAction() {
+  clearTimeout(u1Session.autoTimer);
+  const q = u1Session.queue[u1Session.qIdx];
+  if (!u1AllBlanksDone(q)) {
+    const nxt = u1FindNextPending(q, u1Session.activeBlank);
+    if (nxt !== null) u1FocusBlank(nxt);
+    return;
+  }
+  if (u1Session.qIdx < u1Session.queue.length - 1) {
+    u1Session.qIdx++;
+    u1LoadQuestion();
+  } else {
+    u1FinishRound();
+  }
+}
+
+function u1FinishRound() {
+  if (!isWrongPracticeMode) {
+    const scope = state.u1Prefs.scope;
+    const finishedIds = u1Session.queue.map(q => q.id);
+    if (scope === 'all') {
+      state.u1Pools.all = state.u1Pools.all.filter(id => !finishedIds.includes(id));
+      const doneSet = new Set(state.u1DoneInAll);
+      finishedIds.forEach(id => doneSet.add(id));
+      state.u1DoneInAll = Array.from(doneSet);
+      saveState();
+    } else {
+      state.u1Pools[scope] = [];
+      saveState();
+    }
+  }
+  updateHeaderStats();
+  const total = u1Session.queue.length;
+  const ok = u1Session.roundRightQ;
+  const allCleared = !isWrongPracticeMode && state.u1Prefs.scope === 'all' && state.u1Pools.all.length === 0;
+  openModal(`
+    <span class="stamp-circle">${ok === total ? '完美過關！' : ok >= Math.ceil(total * 0.6) ? '表現好棒！' : '繼續加油！'}</span>
+    <h2 style="margin:4px 0 0;font-size:1.55rem;">${isWrongPracticeMode ? '錯題重練完成' : '回合挑戰完成'}</h2>
+    <p style="margin:0;font-size:1.1rem;font-weight:800;color:var(--ink-soft);">
+      全對 <span style="color:var(--mint-deep);font-size:1.35rem">${ok}</span> / ${total} 題 · 獲得 ⭐ +${ok}
+    </p>
+    ${allCleared ? `<div style="background:var(--butter-soft);border:2px solid var(--border);border-radius:14px;padding:8px 14px;font-weight:800;color:var(--butter-deep);">🎊 15 題大水池全部刷完囉！下一回自動重新洗牌</div>` : ''}
+    ${u1Session.roundWrongQ > 0 ? `<div style="font-size:0.92rem;font-weight:800;color:var(--lav-deep);">有 ${u1Session.roundWrongQ} 題已收進「錯題本」可以考前複習</div>` : ''}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+      ${!isWrongPracticeMode ? `<button class="tool-btn good" onclick="closeModal();u1StartNewRound()">${allCleared ? '🔄 重新洗牌再玩' : '▶ 再來一回合'}</button>` : ''}
+      ${Object.keys(state.wrongBook).length > 0 ? `<button class="tool-btn" style="background:var(--lav-bg);color:var(--lav-deep)" onclick="closeModal();openWrongBook()">📒 去錯題本</button>` : ''}
+      <button class="tool-btn" onclick="closeModal();goHome()">回首頁</button>
+    </div>
+  `);
+}
+
+// ==================== UNIT 2: 照樣寫句子 (5大句型) ====================
+let u2Idx = 0;
+let u2Selections = {}; // { [itemId]: { [slotId]: wordText } }
+let u2FocusSlot = null;
+let u2ShowTips = false;
+
+function openUnit2() {
+  isWrongPracticeMode = false;
+  showView('u2', '照樣寫句子（複習卷四）');
+  u2SyncModeUI();
+  u2Render();
+}
+
+function u2SyncModeUI() {
+  document.querySelectorAll('#u2ModeGroup .pill-btn').forEach(b => {
+    b.classList.toggle('active-mint', b.dataset.val === state.u2Mode);
+  });
+}
+
+function u2SetMode(m) {
+  state.u2Mode = m;
+  saveState();
+  u2SyncModeUI();
+  u2Render();
+}
+
+function u2PickQuestion(idx) {
+  u2Idx = idx;
+  u2FocusSlot = null;
+  u2ShowTips = false;
+  u2Render();
+}
+
+function u2EnsureSel(item) {
+  if (!u2Selections[item.id]) {
+    u2Selections[item.id] = {};
+    if (item.linkedMeasure) {
+      u2Selections[item.id].m1 = '隻';
+      u2Selections[item.id].m2 = '隻';
+      u2Selections[item.id].n1 = '蜜蜂';
+    } else {
+      for (const seg of item.segments) {
+        if (seg.kind === 'slot') {
+          u2Selections[item.id][seg.id] = seg.choices[0].text;
+        }
+      }
+    }
+  }
+  return u2Selections[item.id];
+}
+
+function u2Randomize(itemId) {
+  const item = DATA.unit2.find(x => x.id === itemId);
+  const sel = {};
+  if (item.linkedMeasure) {
+    const keys = Object.keys(item.measureMap);
+    const m = keys[Math.floor(Math.random() * keys.length)];
+    const nouns = item.measureMap[m];
+    sel.m1 = m; sel.m2 = m;
+    sel.n1 = nouns[Math.floor(Math.random() * nouns.length)];
+  } else {
+    for (const seg of item.segments) {
+      if (seg.kind === 'slot') {
+        sel[seg.id] = seg.choices[Math.floor(Math.random() * seg.choices.length)].text;
+      }
+    }
+  }
+  u2Selections[itemId] = sel;
+  u2Render();
+}
+
+function u2PickWord(itemId, slotId, word) {
+  const item = DATA.unit2.find(x => x.id === itemId);
+  const sel = u2EnsureSel(item);
+  sel[slotId] = word;
+  if (item.linkedMeasure && (slotId === 'm1' || slotId === 'm2')) {
+    sel.m1 = word;
+    sel.m2 = word;
+    const validNouns = item.measureMap[word];
+    if (!validNouns.includes(sel.n1)) sel.n1 = validNouns[0];
+  }
+  u2Render();
+}
+
+function u2ToggleTips() {
+  u2ShowTips = !u2ShowTips;
+  u2Render();
+}
+
+function u2StampDone(itemId) {
+  const wasDone = !!state.u2Done[itemId];
+  state.u2Done[itemId] = true;
+  if (!wasDone) awardStars(1);
+  else saveState();
+  updateHeaderStats();
+  showToast(wasDone ? '蓋章更新囉！繼續練下一句吧！' : '🎉 句型打卡成功！⭐ +1');
+  u2Render();
+}
+
+function u2Render() {
+  // Tabs
+  document.getElementById('u2Tabs').innerHTML = DATA.unit2.map((it, i) => `
+    <button class="u2-tab ${i === u2Idx ? 'active' : ''} ${state.u2Done[it.id] ? 'done' : ''}" onclick="u2PickQuestion(${i})">
+      第 ${it.num} 題 ${state.u2Done[it.id] ? '★' : ''}
+    </button>
+  `).join('');
+
+  const item = DATA.unit2[u2Idx];
+  const card = document.getElementById('u2Card');
+  activePads = [];
+
+  const exampleBar = `
+    <div class="u2-example-bar">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span class="q-tag mint">原卷例句</span>
+        ${renderTokensLine(item.exampleTokens)}
+      </div>
+      <span style="font-size:0.9rem;font-weight:800;color:var(--ink-soft);">句型：${esc(item.patternDesc)}</span>
+    </div>
+  `;
+
+  if (state.u2Mode === 'blocks') {
+    const sel = u2EnsureSel(item);
+    const slotSegs = item.segments.filter(s => s.kind === 'slot');
+    if (!u2FocusSlot || !slotSegs.find(s => s.id === u2FocusSlot)) {
+      u2FocusSlot = slotSegs[0].id;
+    }
+    const activeSlot = slotSegs.find(s => s.id === u2FocusSlot);
+
+    const builtHtml = item.segments.map(seg => {
+      if (seg.kind === 'fixed') return renderTokensLine(seg.tokens);
+      if (seg.kind === 'punct') return `<span class="zy-punct">${esc(seg.text)}</span>`;
+      const val = sel[seg.id] || '';
+      const found = seg.choices.find(c => c.text === val);
+      const valToks = found ? found.tokens : [];
+      return `<button class="u2-slot-btn ${seg.color} ${u2FocusSlot === seg.id ? 'focused' : ''}" onclick="u2FocusSlot='${seg.id}';u2Render()">
+        <span class="sl-lbl">${esc(seg.label)}</span>
+        ${renderTokensLine(valToks)}
+      </button>`;
+    }).join('');
+
+    let choicesList = activeSlot.choices;
+    let extraNote = '';
+    if (item.linkedMeasure && activeSlot.id === 'n1') {
+      const mWord = sel.m1 || '隻';
+      const valid = item.measureMap[mWord] || [];
+      extraNote = `（搭配「一${mWord}又一${mWord}的」，建議選這些名詞喔！）`;
+      // Show matching nouns cleanly with proper zhuyin by filtering/marking
+      choicesList = activeSlot.choices.filter(c => valid.includes(c.text)).map(c => ({ ...c, match: true }));
+    } else if (item.linkedMeasure && (activeSlot.id === 'm1' || activeSlot.id === 'm2')) {
+      extraNote = '（兩格量詞會自動同步一樣喔！）';
+    }
+
+    const chipsHtml = choicesList.map(c => {
+      const selCls = sel[activeSlot.id] === c.text ? 'selected' : '';
+      const dimCls = c.match === false ? 'dimmed' : '';
+      return `<button class="word-chip ${selCls} ${dimCls}" onclick="u2PickWord('${item.id}','${activeSlot.id}','${c.text}')">${renderTokensLine(c.tokens)}</button>`;
+    }).join('');
+
+    const tipsHtml = u2ShowTips
+      ? `<div style="display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#FFFDF7;border:2px dashed #C7B7A5;border-radius:14px;">
+          ${item.tips.map(t => `<span style="background:var(--lav-soft);border:1.5px solid var(--border);border-radius:999px;padding:4px 12px;font-weight:800;font-size:0.95rem;">💡 ${esc(t)}</span>`).join('')}
+        </div>`
+      : '';
+
+    card.innerHTML = `
+      ${exampleBar}
+      <div style="font-size:0.92rem;font-weight:800;color:var(--ink-soft);">點一點下方彩色的句子方塊，換上你喜歡的詞語拼出新句子！</div>
+      <div class="u2-built-strip">${builtHtml}</div>
+      <div class="u2-choices-tray">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span style="font-weight:900;font-size:0.96rem;">正在替換：【${esc(activeSlot.label)}】<span style="color:var(--ink-soft);font-size:0.86rem;">${esc(extraNote)}</span></span>
+          <button class="mini-link-btn" style="background:var(--butter-bg);color:var(--butter-deep);border-color:var(--border);padding:5px 12px;font-size:0.86rem;" onclick="u2Randomize('${item.id}')">🎲 隨機換換詞</button>
+        </div>
+        <div class="choice-chips-row">${chipsHtml}</div>
+      </div>
+      ${tipsHtml}
+      <div class="next-strip" style="margin-top:auto;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="tool-btn sky" onclick="u2ToggleTips()">${u2ShowTips ? '收起靈感卡' : '💡 靈感換詞卡'}</button>
+          <button class="tool-btn" onclick="u2SetMode('vertical')">✍️ 切到直式手寫格</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn-next-big" onclick="u2StampDone('${item.id}')">${state.u2Done[item.id] ? '★ 已蓋章完成' : '✓ 念出來並蓋章'}</button>
+          ${u2Idx < DATA.unit2.length - 1 ? `<button class="tool-btn" onclick="u2PickQuestion(${u2Idx+1})">下一題 →</button>` : ''}
+        </div>
+      </div>
+    `;
+  } else {
+    // Authentic RTL Vertical Writing Grid
+    let cCount = 0;
+    const cellsHtml = item.verticalCells.map(cell => {
+      if (cell.kind === 'fixed') {
+        return `<div class="v-col-cell is-fixed">${renderTokensLine(cell.tokens)}</div>`;
+      }
+      if (cell.kind === 'punct') {
+        return `<div class="v-col-cell is-punct">${esc(cell.text)}</div>`;
+      }
+      const cid = `u2vPad_${cCount++}`;
+      return `<div class="v-col-cell">
+        <div class="v-col-head">${esc(cell.label)}</div>
+        <div class="v-canvas-box">
+          <canvas id="${cid}"></canvas>
+          <span class="v-hint-watermark">例：${esc(cell.hint)}</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    const tipsHtml = u2ShowTips
+      ? `<div style="display:flex;flex-wrap:wrap;gap:8px;padding:6px 10px;background:#FFFDF7;border:2px dashed #C7B7A5;border-radius:14px;">
+          ${item.tips.map(t => `<span style="background:var(--lav-soft);border:1.5px solid var(--border);border-radius:999px;padding:3px 10px;font-weight:800;font-size:0.9rem;">💡 ${esc(t)}</span>`).join('')}
+        </div>`
+      : '';
+
+    card.innerHTML = `
+      ${exampleBar}
+      <div style="font-size:0.88rem;font-weight:800;color:var(--ink-soft);">照學校考卷「由右往左」直式書寫，在空白格裡用筆或手指寫出新句子！</div>
+      <div class="u2-vertical-scroll">
+        <div class="v-sheet-strip">
+          <div class="v-row-grid">${cellsHtml}</div>
+        </div>
+      </div>
+      ${tipsHtml}
+      <div class="next-strip" style="margin-top:auto;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="tool-btn" onclick="if(window._lastHandwritePad && activePads.includes(window._lastHandwritePad)) window._lastHandwritePad.undo();">↩ 復原</button>
+          <button class="tool-btn" onclick="activePads.forEach(p=>p.clear())">🗑 全部清除</button>
+          <button class="tool-btn sky" onclick="u2ToggleTips()">${u2ShowTips ? '收起靈感卡' : '💡 靈感句卡'}</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn-next-big" onclick="u2StampDone('${item.id}')">${state.u2Done[item.id] ? '★ 已蓋章完成' : '✓ 請大人蓋章完成'}</button>
+          ${u2Idx < DATA.unit2.length - 1 ? `<button class="tool-btn" onclick="u2PickQuestion(${u2Idx+1})">下一題 →</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    requestAnimationFrame(() => {
+      activePads = [];
+      for (let i = 0; i < cCount; i++) {
+        const cv = document.getElementById(`u2vPad_${i}`);
+        if (cv) activePads.push(new HandwritePad(cv, 'vert', { strokeWidth: 4.5 }));
+      }
+    });
+  }
+}
+
+// ==================== UNIT 3: 成語挑戰 (卷五 + 卷六, 6題一回, 混考同回不重複成語) ====================
+let u3Session = {
+  queue: [],
+  qIdx: 0,
+  // For v5:
+  v5ActiveBlank: 0, // 0..blanks.length-1
+  v5Status: [],     // [{state, chosen}]
+  v5Opts: [],       // shuffled opts per blank
+  v5Revealed: false,
+  // For v6:
+  v6Opts: [],       // shuffled option objects
+  v6Picked: null,
+  v6Answered: false,
+  // Round stats
+  hadWrong: false,
+  recorded: false,
+  roundOk: 0,
+  roundWrong: 0,
+  autoTimer: null,
+};
+
+function buildMixSchedule() {
+  // 12 idioms split randomly into 4 groups of 3 (A,B,C,D)
+  // Round 1: v5(A) + v6(B) => 3+3=6, zero duplicate idioms!
+  // Round 2: v5(B) + v6(A) => 3+3=6, zero duplicate idioms!
+  // Round 3: v5(C) + v6(D) => 3+3=6, zero duplicate idioms!
+  // Round 4: v5(D) + v6(C) => 3+3=6, zero duplicate idioms!
+  // Total = all 24 items, each appears exactly once across 4 rounds!
+  const keys = shuffle([1,2,3,4,5,6,7,8,9,10,11,12]);
+  const A = keys.slice(0,3), B = keys.slice(3,6), C = keys.slice(6,9), D = keys.slice(9,12);
+  const mk = (v5k, v6k) => shuffle([
+    ...v5k.map(k => ({ type:'v5', id:`v5_${k}` })),
+    ...v6k.map(k => ({ type:'v6', id:`v6_${k}` })),
+  ]);
+  return [ mk(A,B), mk(B,A), mk(C,D), mk(D,C) ];
+}
+
+function getU3Item(ref) {
+  if (ref.type === 'v5') return DATA.v5.find(x => x.id === ref.id);
+  return DATA.v6.find(x => x.id === ref.id);
+}
+
+function u3EnsurePools(scope) {
+  if (scope === 'v5' || scope === 'v6') {
+    if (!state.u3Pools[scope] || state.u3Pools[scope].length === 0) {
+      state.u3Pools[scope] = shuffle(DATA[scope].map(x => ({ type: scope, id: x.id })));
+      saveState();
+    }
+  } else {
+    if (!state.u3Pools.mixRounds || state.u3Pools.mixRounds.length !== 4 || state.u3Pools.mixRoundIdx >= 4) {
+      state.u3Pools.mixRounds = buildMixSchedule();
+      state.u3Pools.mixRoundIdx = 0;
+      saveState();
+    }
+  }
+}
+
+function openUnit3(customQueue = null) {
+  isWrongPracticeMode = !!customQueue;
+  showView('u3', customQueue ? '錯題重練：成語挑戰' : '成語挑戰（五）～（六）');
+  document.getElementById('u3ScopeGroup').classList.toggle('hidden', !!customQueue);
+  if (customQueue) {
+    u3Session.queue = customQueue;
+    u3Session.qIdx = 0;
+    u3Session.roundOk = 0;
+    u3Session.roundWrong = 0;
+    u3SyncControlUI();
+    u3LoadItem();
+  } else {
+    u3SyncControlUI();
+    u3StartRound();
+  }
+}
+
+function u3SyncControlUI() {
+  const { scope, mode } = state.u3Prefs;
+  document.querySelectorAll('#u3ScopeGroup .pill-btn').forEach(b => b.classList.toggle('active-sky', b.dataset.val === scope));
+  document.querySelectorAll('#u3ModeGroup .pill-btn').forEach(b => b.classList.toggle('active-mint', b.dataset.val === mode));
+
+  const cur = u3Session.queue[u3Session.qIdx];
+  const showModeToggle = cur ? cur.type === 'v5' : (scope !== 'v6');
+  document.getElementById('u3ModeGroup').classList.toggle('hidden', !showModeToggle);
+
+  if (isWrongPracticeMode) {
+    document.getElementById('u3PoolText').textContent = `錯題重練`;
+  } else if (scope === 'mix') {
+    const rDone = state.u3Pools.mixRoundIdx || 0;
+    document.getElementById('u3PoolText').textContent = `混考第 ${Math.min(4, rDone + 1)}/4 回合（已過 ${rDone * 6}/24 題）`;
+  } else {
+    const rem = (state.u3Pools[scope] || []).length;
+    document.getElementById('u3PoolText').textContent = `${scope === 'v5' ? '卷(五)' : '卷(六)'}水池剩 ${rem}/12 題`;
+  }
+}
+
+function u3SetScope(s) {
+  state.u3Prefs.scope = s;
+  saveState();
+  u3SyncControlUI();
+  u3StartRound();
+}
+
+function u3SetMode(m) {
+  state.u3Prefs.mode = m;
+  saveState();
+  u3SyncControlUI();
+  if (u3Session.queue.length && u3Session.queue[u3Session.qIdx]?.type === 'v5') {
+    u3Session.v5Revealed = false;
+    u3RenderItem();
+  }
+}
+
+function u3ResetPool() {
+  if (isWrongPracticeMode) return;
+  const s = state.u3Prefs.scope;
+  if (s === 'mix') {
+    state.u3Pools.mixRounds = buildMixSchedule();
+    state.u3Pools.mixRoundIdx = 0;
+  } else {
+    state.u3Pools[s] = shuffle(DATA[s].map(x => ({ type: s, id: x.id })));
+  }
+  saveState();
+  showToast('成語水池已重新洗牌囉！');
+  u3StartRound();
+}
+
+function u3StartRound() {
+  clearTimeout(u3Session.autoTimer);
+  const s = state.u3Prefs.scope;
+  u3EnsurePools(s);
+  let refs = [];
+  if (s === 'mix') {
+    refs = state.u3Pools.mixRounds[state.u3Pools.mixRoundIdx];
+  } else {
+    refs = state.u3Pools[s].slice(0, 6);
+  }
+  u3Session.queue = refs.map(r => getU3Item(r));
+  u3Session.qIdx = 0;
+  u3Session.roundOk = 0;
+  u3Session.roundWrong = 0;
+  u3SyncControlUI();
+  u3LoadItem();
+}
+
+function u3LoadItem() {
+  clearTimeout(u3Session.autoTimer);
+  const item = u3Session.queue[u3Session.qIdx];
+  if (!item) return;
+  u3Session.hadWrong = false;
+  u3Session.recorded = false;
+  if (item.type === 'v5') {
+    const blanks = item.chars.filter(c => c.blank);
+    u3Session.v5ActiveBlank = 0;
+    u3Session.v5Status = blanks.map(() => ({ state: 'pending', chosen: null }));
+    u3Session.v5Opts = blanks.map(b => shuffle(b.opts));
+    u3Session.v5Revealed = false;
+  } else {
+    u3Session.v6Opts = shuffle(item.options);
+    u3Session.v6Picked = null;
+    u3Session.v6Answered = false;
+  }
+  u3SyncControlUI();
+  u3RenderItem();
+}
+
+function u3RenderItem() {
+  const item = u3Session.queue[u3Session.qIdx];
+  const left = document.getElementById('u3LeftPanel');
+  const right = document.getElementById('u3RightPanel');
+  activePads = [];
+
+  if (item.type === 'v5') {
+    const blanks = item.chars.filter(c => c.blank);
+    const mode = state.u3Prefs.mode;
+    const allDone = u3Session.v5Status.every(s => s.state !== 'pending');
+    const curBi = u3Session.v5ActiveBlank;
+    const curBlank = blanks[curBi];
+    const curSt = u3Session.v5Status[curBi];
+
+    const boxesHtml = item.chars.map(ch => {
+      if (!ch.blank) {
+        return `<div class="idiom-char-card">${renderZyHtml(ch.c, ch.z)}</div>`;
+      }
+      const bi = ch.bNum - 1;
+      const st = u3Session.v5Status[bi];
+      const act = !allDone && bi === curBi && mode === 'choice';
+      let cls = `idiom-char-card blank ${act ? 'active' : ''} ${st.state === 'ok' ? 'ok' : st.state === 'wrong' ? 'wrong' : ''}`;
+      const content = st.state === 'pending'
+        ? `<span style="color:#B49F8F;font-size:0.75em;font-weight:900;">？</span>`
+        : `<span style="font-family:var(--font-zh);font-weight:900;">${esc(ch.c)}</span>`;
+      return `<div class="${cls}" onclick="u3FocusV5Blank(${bi})"><span class="b-num" style="position:absolute;top:-9px;left:-6px;width:22px;height:22px;border-radius:999px;background:var(--border);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:900;">${ch.bNum}</span>${content}</div>`;
+    }).join('');
+
+    left.innerHTML = `
+      <div class="panel-header-row">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="q-tag sky">卷(五) 成語填空</span>
+          <span class="q-tag">${esc(item.lesson)}</span>
+        </div>
+        <span class="q-tag mint">第 ${u3Session.qIdx + 1} / ${u3Session.queue.length} 題</span>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1;">
+        <div class="idiom-box-row">${boxesHtml}</div>
+        <div class="def-clue-card">
+          <div style="font-size:0.84rem;font-weight:900;color:var(--sky-deep);margin-bottom:4px;">📖 成語解釋提示</div>
+          ${renderTokensLine(item.defTokens)}
+        </div>
+      </div>
+      <div style="font-size:0.86rem;font-weight:800;color:var(--ink-soft);border-top:2px dashed #E4D7C5;padding-top:8px;">
+        ${blanks.length === 2 ? '這題有 2 個空格，照順序填完就好喔！' : '看看解釋提示，找出缺少的那個字！'}
+      </div>
+    `;
+
+    if (mode === 'choice') {
+      const opts = u3Session.v5Opts[curBi];
+      const optsHtml = opts.map((opt, idx) => {
+        let cls = 'opt-btn';
+        let stamp = '';
+        if (curSt.state !== 'pending') {
+          if (opt === curBlank.c) { cls += ' opt-correct'; stamp = '<span class="stamp-mark">○</span>'; }
+          else if (opt === curSt.chosen) { cls += ' opt-wrong'; stamp = '<span class="stamp-mark">✗</span>'; }
+        }
+        return `<button class="${cls}" ${curSt.state !== 'pending' ? 'disabled' : ''} onclick="u3PickV5Opt(${idx})"><span class="opt-hz">${esc(opt)}</span>${stamp}</button>`;
+      }).join('');
+
+      right.innerHTML = `
+        <div class="clue-banner">
+          <div class="clue-label" style="align-items:center;text-align:center;">
+            <span class="clue-type-tag hz">第 ${curBi + 1} / ${blanks.length} 格 · 選國字</span>
+            <span style="font-size:1rem;font-weight:800;">這個成語空格要填哪個字？</span>
+          </div>
+        </div>
+        <div class="options-2x2">${optsHtml}</div>
+        <div class="next-strip">
+          <div class="feedback-msg ${allDone ? (u3Session.hadWrong ? 'wrong' : 'ok') : (curSt.state === 'ok' ? 'ok' : curSt.state === 'wrong' ? 'wrong' : '')}" id="u3Fb">
+            ${allDone ? (u3Session.hadWrong ? `正確成語是「${item.idiom}」` : `🎉 答對囉！${item.idiom}`) : (curSt.state === 'ok' ? '○ 答對了！' : curSt.state === 'wrong' ? `這格是「${curBlank.c}」` : '請點選正確國字')}
+          </div>
+          ${(allDone || curSt.state !== 'pending') ? `<button class="btn-next-big ${curSt.state==='wrong'?'amber':''}" onclick="u3NextAction()">${allDone ? (u3Session.qIdx < u3Session.queue.length - 1 ? '下一題 →' : '看回合結果 ★') : '下一格 →'}</button>` : ''}
+        </div>
+      `;
+    } else {
+      // Handwrite mode: 1 large 田字格 or 2 side-by-side 田字格
+      const isDouble = blanks.length === 2;
+      const padsHtml = blanks.map((b, bi) => `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="pad-wrap tianzige ${isDouble ? 'sm' : ''}">
+            <span class="pad-badge-label">第 ${b.bNum} 格</span>
+            <canvas id="u3Pad_${bi}"></canvas>
+          </div>
+          ${u3Session.v5Revealed ? `<div class="pad-reveal-ans" style="padding:4px 16px;min-width:80px;"><span class="ans-hz" style="font-size:40px;">${esc(b.c)}</span></div>` : ''}
+        </div>
+      `).join('');
+
+      right.innerHTML = `
+        <div class="clue-banner">
+          <div class="clue-label" style="align-items:center;text-align:center;">
+            <span class="clue-type-tag hz">手寫練字 · 共 ${blanks.length} 格</span>
+            <span style="font-size:0.96rem;font-weight:800;">${isDouble ? '把 2 個缺字一起寫在田字格裡吧！' : '把缺字寫在田字格裡，再按看答案！'}</span>
+          </div>
+        </div>
+        <div class="write-stage">
+          <div class="canvas-row" style="gap:16px;">${padsHtml}</div>
+          <div class="pad-tools">
+            <button class="tool-btn" onclick="if(window._lastHandwritePad && activePads.includes(window._lastHandwritePad)) window._lastHandwritePad.undo(); else if(activePads[0]) activePads[0].undo();">↩ 復原</button>
+            <button class="tool-btn" onclick="activePads.forEach(p=>p.clear())">🗑 清除</button>
+            ${!u3Session.v5Revealed && !allDone ? `<button class="tool-btn primary" onclick="u3Session.v5Revealed=true;u3RenderItem()">👀 看答案</button>` : ''}
+            ${u3Session.v5Revealed && !allDone ? `
+              <button class="tool-btn good" onclick="u3GradeV5Write(true)">都寫對了！ ○</button>
+              <button class="tool-btn retry" onclick="u3GradeV5Write(false)">再練一次 △</button>
+            ` : ''}
+          </div>
+        </div>
+        <div class="next-strip">
+          <div class="feedback-msg ${allDone ? (u3Session.hadWrong ? 'wrong' : 'ok') : ''}">
+            ${allDone ? (u3Session.hadWrong ? `已收進錯題本囉：${item.idiom}` : `🎉 太棒了！${item.idiom}`) : '寫完後對照答案自己打勾！'}
+          </div>
+          ${allDone ? `<button class="btn-next-big" onclick="u3NextAction()">${u3Session.qIdx < u3Session.queue.length - 1 ? '下一題 →' : '看回合結果 ★'}</button>` : ''}
+        </div>
+      `;
+      requestAnimationFrame(() => {
+        activePads = blanks.map((_, bi) => {
+          const cv = document.getElementById(`u3Pad_${bi}`);
+          return cv ? new HandwritePad(cv, 'hz') : null;
+        }).filter(Boolean);
+      });
+    }
+  } else {
+    // V6 Scenario MCQ
+    left.innerHTML = `
+      <div class="panel-header-row">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="q-tag peach">卷(六) 情境選擇</span>
+          <span class="q-tag">${esc(item.lesson)}</span>
+        </div>
+        <span class="q-tag mint">第 ${u3Session.qIdx + 1} / ${u3Session.queue.length} 題</span>
+      </div>
+      <div class="v6-stem-card">${renderTokensLine(item.stemTokens)}</div>
+      ${u3Session.v6Answered ? `
+        <div class="def-clue-card" style="font-size:22px;background:var(--mint-soft);border-color:var(--mint-deep);">
+          <span style="font-size:0.84rem;font-weight:900;color:var(--mint-deep);">💡 小解釋｜${esc(item.answer)}：</span>
+          ${renderTokensLine(item.defTokens)}
+        </div>
+      ` : ''}
+    `;
+
+    const optsHtml = u3Session.v6Opts.map((opt, idx) => {
+      let cls = 'opt-btn v6-opt-btn';
+      let stamp = '';
+      if (u3Session.v6Answered) {
+        if (opt.text === item.answer) { cls += ' opt-correct'; stamp = '<span class="stamp-mark">○</span>'; }
+        else if (opt.text === u3Session.v6Picked) { cls += ' opt-wrong'; stamp = '<span class="stamp-mark">✗</span>'; }
+      }
+      return `<button class="${cls}" ${u3Session.v6Answered ? 'disabled' : ''} onclick="u3PickV6(${idx})">${renderTokensLine(opt.tokens)}${stamp}</button>`;
+    }).join('');
+
+    right.innerHTML = `
+      <div class="clue-banner">
+        <div class="clue-label" style="align-items:center;">
+          <span class="clue-type-tag zy">四選一 · 讀懂故事選成語</span>
+        </div>
+      </div>
+      <div class="options-2x2">${optsHtml}</div>
+      <div class="next-strip">
+        <div class="feedback-msg ${u3Session.v6Answered ? (u3Session.hadWrong ? 'wrong' : 'ok') : ''}">
+          ${u3Session.v6Answered ? (u3Session.hadWrong ? `正確答案是「${item.answer}」` : `🎉 答對了！真會選成語！`) : '選出最適合故事的成語'}
+        </div>
+        ${u3Session.v6Answered ? `<button class="btn-next-big ${u3Session.hadWrong?'amber':''}" onclick="u3NextAction()">${u3Session.qIdx < u3Session.queue.length - 1 ? '下一題 →' : '看回合結果 ★'}</button>` : ''}
+      </div>
+    `;
+  }
+}
+
+function u3FocusV5Blank(bi) {
+  u3Session.v5ActiveBlank = bi;
+  u3RenderItem();
+}
+
+function u3PickV5Opt(idx) {
+  const item = u3Session.queue[u3Session.qIdx];
+  const blanks = item.chars.filter(c => c.blank);
+  const bi = u3Session.v5ActiveBlank;
+  const chosen = u3Session.v5Opts[bi][idx];
+  const ok = chosen === blanks[bi].c;
+  u3Session.v5Status[bi] = { state: ok ? 'ok' : 'wrong', chosen };
+  if (!ok) u3Session.hadWrong = true;
+  u3RenderItem();
+
+  const allDone = u3Session.v5Status.every(s => s.state !== 'pending');
+  if (allDone) {
+    u3FinalizeItem(item);
+  } else if (ok) {
+    const nxt = u3Session.v5Status.findIndex(s => s.state === 'pending');
+    if (nxt !== -1) {
+      clearTimeout(u3Session.autoTimer);
+      u3Session.autoTimer = setTimeout(() => {
+        if (activeView === 'u3' && u3Session.queue[u3Session.qIdx]?.id === item.id) {
+          u3Session.v5ActiveBlank = nxt;
+          u3RenderItem();
+        }
+      }, 550);
+    }
+  }
+}
+
+function u3GradeV5Write(isOk) {
+  const item = u3Session.queue[u3Session.qIdx];
+  const blanks = item.chars.filter(c => c.blank);
+  u3Session.v5Status = blanks.map(b => ({ state: isOk ? 'ok' : 'wrong', chosen: isOk ? b.c : 'retry' }));
+  if (!isOk) u3Session.hadWrong = true;
+  u3FinalizeItem(item);
+  u3RenderItem();
+}
+
+function u3PickV6(idx) {
+  const item = u3Session.queue[u3Session.qIdx];
+  const picked = u3Session.v6Opts[idx].text;
+  u3Session.v6Picked = picked;
+  u3Session.v6Answered = true;
+  u3Session.hadWrong = picked !== item.answer;
+  u3FinalizeItem(item);
+  u3RenderItem();
+}
+
+function u3FinalizeItem(item) {
+  if (u3Session.recorded) return;
+  u3Session.recorded = true;
+  if (!u3Session.hadWrong) {
+    u3Session.roundOk++;
+    awardStars(1);
+    if (isWrongPracticeMode) {
+      delete state.wrongBook[`${item.type}:${item.id}`];
+      saveState();
+      showToast('🎉 成語錯題畢業囉！+1⭐');
+    }
+  } else {
+    u3Session.roundWrong++;
+    state.wrongBook[`${item.type}:${item.id}`] = { kind: item.type, id: item.id, addedAt: Date.now() };
+    saveState();
+  }
+  updateHeaderStats();
+}
+
+function u3NextAction() {
+  clearTimeout(u3Session.autoTimer);
+  const item = u3Session.queue[u3Session.qIdx];
+  if (item.type === 'v5' && u3Session.v5Status.some(s => s.state === 'pending')) {
+    u3Session.v5ActiveBlank = u3Session.v5Status.findIndex(s => s.state === 'pending');
+    u3RenderItem();
+    return;
+  }
+  if (u3Session.qIdx < u3Session.queue.length - 1) {
+    u3Session.qIdx++;
+    u3LoadItem();
+  } else {
+    u3FinishRound();
+  }
+}
+
+function u3FinishRound() {
+  let poolDoneMsg = '';
+  if (!isWrongPracticeMode) {
+    const s = state.u3Prefs.scope;
+    if (s === 'mix') {
+      state.u3Pools.mixRoundIdx = (state.u3Pools.mixRoundIdx || 0) + 1;
+      if (state.u3Pools.mixRoundIdx >= 4) {
+        poolDoneMsg = '🎊 24 題成語水池全部挑戰完畢！下一回自動重新洗牌';
+        state.u3Pools.mixRounds = buildMixSchedule();
+        state.u3Pools.mixRoundIdx = 0;
+      }
+      saveState();
+    } else {
+      const doneIds = u3Session.queue.map(x => x.id);
+      state.u3Pools[s] = state.u3Pools[s].filter(r => !doneIds.includes(r.id));
+      if (state.u3Pools[s].length === 0) {
+        poolDoneMsg = `🎊 ${s === 'v5' ? '卷(五)' : '卷(六)'} 12 題全部完成！下一回自動洗牌`;
+      }
+      saveState();
+    }
+  }
+  updateHeaderStats();
+  const total = u3Session.queue.length;
+  const ok = u3Session.roundOk;
+  openModal(`
+    <span class="stamp-circle">${ok === total ? '成語小博士！' : ok >= 4 ? '超級厲害！' : '越來越棒！'}</span>
+    <h2 style="margin:4px 0 0;font-size:1.55rem;">${isWrongPracticeMode ? '錯題重練完成' : '成語回合完成'}</h2>
+    <p style="margin:0;font-size:1.1rem;font-weight:800;color:var(--ink-soft);">
+      答對 <span style="color:var(--mint-deep);font-size:1.35rem">${ok}</span> / ${total} 題 · 獲得 ⭐ +${ok}
+    </p>
+    ${poolDoneMsg ? `<div style="background:var(--butter-soft);border:2px solid var(--border);border-radius:14px;padding:8px 14px;font-weight:800;color:var(--butter-deep);">${poolDoneMsg}</div>` : ''}
+    ${u3Session.roundWrong > 0 ? `<div style="font-size:0.92rem;font-weight:800;color:var(--lav-deep);">有 ${u3Session.roundWrong} 題已收進「錯題本」</div>` : ''}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+      ${!isWrongPracticeMode ? `<button class="tool-btn good" onclick="closeModal();u3StartRound()">▶ 再來 6 題</button>` : ''}
+      ${Object.keys(state.wrongBook).length > 0 ? `<button class="tool-btn" style="background:var(--lav-bg);color:var(--lav-deep)" onclick="closeModal();openWrongBook()">📒 去錯題本</button>` : ''}
+      <button class="tool-btn" onclick="closeModal();goHome()">回首頁</button>
+    </div>
+  `);
+}
+
+// ==================== WRONG BOOK ====================
+let wrongFilter = 'all';
+
+function openWrongBook() {
+  isWrongPracticeMode = false;
+  showView('wrong', '📒 我的錯題複習本');
+  setWrongFilter(wrongFilter);
+}
+
+function setWrongFilter(f) {
+  wrongFilter = f;
+  document.querySelectorAll('#wrongFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.val === f));
+  renderWrongList();
+}
+
+function renderWrongList() {
+  const entries = Object.entries(state.wrongBook).map(([k, v]) => ({ key: k, ...v }));
+  const filtered = entries.filter(e => {
+    if (wrongFilter === 'all') return true;
+    if (wrongFilter === 'u1') return e.kind === 'u1';
+    return e.kind === 'v5' || e.kind === 'v6';
+  }).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+
+  document.getElementById('btnPracticeAllWrong').classList.toggle('hidden', filtered.length === 0);
+
+  const wrap = document.getElementById('wrongListWrap');
+  if (filtered.length === 0) {
+    wrap.innerHTML = `
+      <div class="card empty-state">
+        <svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="32" fill="#CEEFE0" stroke="#4A3E36" stroke-width="3.5"/>
+          <path d="M25 41 L35 51 L55 29" fill="none" stroke="#226B4D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="font-size:1.35rem;font-weight:900;">太棒了！這裡沒有錯題喔</div>
+        <div style="color:var(--ink-soft);font-weight:700;">繼續挑戰練習，如果有需要再練的題目會自動收到這裡。</div>
+        <button class="tool-btn good" onclick="goHome()">回首頁選關卡</button>
+      </div>
+    `;
+    return;
+  }
+
+  wrap.innerHTML = `<div class="wrong-list">` + filtered.map(e => {
+    if (e.kind === 'u1') {
+      const q = getU1ItemById(e.id);
+      if (!q) return '';
+      const plain = q.tokens.map(t => t.t !== undefined ? t.t : (t.b ? `【${t.c}】` : t.c)).join('');
+      return `
+        <div class="card wrong-item-card">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="q-tag">${esc(q.sheetLabel)} 第 ${q.qnum} 題</span>
+            <span style="font-size:0.84rem;color:var(--ink-soft);font-weight:800;">共 ${q.blankCount} 格</span>
+          </div>
+          <div class="wrong-snippet">${esc(plain)}</div>
+          <div class="wrong-actions">
+            <button class="tool-btn" onclick="removeWrong('${esc(e.key)}')">移除</button>
+            <button class="tool-btn good" onclick="practiceOneWrong('${esc(e.key)}')">重練這題 ▶</button>
+          </div>
+        </div>
+      `;
+    } else {
+      const item = e.kind === 'v5' ? DATA.v5.find(x => x.id === e.id) : DATA.v6.find(x => x.id === e.id);
+      if (!item) return '';
+      const title = e.kind === 'v5' ? `卷(五) 成語填空` : `卷(六) 情境選擇`;
+      const snip = e.kind === 'v5' ? `${item.idiom} — ${item.def}` : item.stem;
+      return `
+        <div class="card wrong-item-card">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="q-tag ${e.kind==='v5'?'sky':'peach'}">${title}</span>
+            <span class="q-tag">${esc(item.lesson)}</span>
+          </div>
+          <div class="wrong-snippet">${esc(snip)}</div>
+          <div class="wrong-actions">
+            <button class="tool-btn" onclick="removeWrong('${esc(e.key)}')">移除</button>
+            <button class="tool-btn good" onclick="practiceOneWrong('${esc(e.key)}')">重練這題 ▶</button>
+          </div>
+        </div>
+      `;
+    }
+  }).join('') + `</div>`;
+}
+
+function removeWrong(key) {
+  delete state.wrongBook[key];
+  saveState();
+  updateHeaderStats();
+  renderWrongList();
+}
+
+function practiceOneWrong(key) {
+  const e = state.wrongBook[key];
+  if (!e) return;
+  if (e.kind === 'u1') {
+    const q = getU1ItemById(e.id);
+    if (q) openUnit1([q]);
+  } else {
+    const item = getU3Item({ type: e.kind, id: e.id });
+    if (item) openUnit3([item]);
+  }
+}
+
+function startWrongPracticeAll() {
+  const entries = Object.values(state.wrongBook);
+  const u1Items = entries.filter(e => e.kind === 'u1' && (wrongFilter === 'all' || wrongFilter === 'u1')).map(e => getU1ItemById(e.id)).filter(Boolean);
+  const u3Items = entries.filter(e => (e.kind === 'v5' || e.kind === 'v6') && (wrongFilter === 'all' || wrongFilter === 'u3')).map(e => getU3Item({ type: e.kind, id: e.id })).filter(Boolean);
+  if (wrongFilter === 'u1' || (wrongFilter === 'all' && u1Items.length > 0 && u3Items.length === 0)) {
+    openUnit1(u1Items);
+  } else if (wrongFilter === 'u3' || (wrongFilter === 'all' && u3Items.length > 0 && u1Items.length === 0)) {
+    openUnit3(u3Items);
+  } else {
+    openModal(`
+      <h2 style="margin:0;font-size:1.35rem;">要從哪一類錯題開始？</h2>
+      <p style="margin:0;color:var(--ink-soft);font-weight:700;">目前兩種關卡都有錯題，選一組先重練吧！</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+        <button class="tool-btn retry" onclick="closeModal();openUnit1(DATA.unit1.filter(q=>state.wrongBook['u1:'+q.id]))">國字與注音（${u1Items.length} 題）</button>
+        <button class="tool-btn sky" onclick="closeModal();openUnit3([...DATA.v5,...DATA.v6].filter(x=>state.wrongBook[x.type+':'+x.id]))">成語挑戰（${u3Items.length} 題）</button>
+      </div>
+      <button class="tool-btn" style="margin-top:4px;" onclick="closeModal()">先等等</button>
+    `);
+  }
+}
+
+// ==================== MODAL HELPERS ====================
+function openModal(html) {
+  document.getElementById('modalCard').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.add('hidden');
+}
+function onModalBackdrop(e) {
+  if (e.target.id === 'modalBackdrop') closeModal();
+}
+
+function askResetAll() {
+  openModal(`
+    <h2 style="margin:0;font-size:1.35rem;">確定要重置全部進度嗎？</h2>
+    <p style="margin:0;color:var(--ink-soft);font-weight:700;">星星貼紙、水池紀錄、句型打卡與錯題本都會歸零喔！</p>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="tool-btn" onclick="closeModal()">取消</button>
+      <button class="tool-btn retry" onclick="doResetAll()">確定重置</button>
+    </div>
+  `);
+}
+function doResetAll() {
+  state = defaultState();
+  saveState();
+  closeModal();
+  updateHeaderStats();
+  showToast('已全部重置，重新開始集星吧！');
+}
+
+function askClearWrong() {
+  if (!Object.keys(state.wrongBook).length) return;
+  openModal(`
+    <h2 style="margin:0;font-size:1.35rem;">要清空錯題本嗎？</h2>
+    <p style="margin:0;color:var(--ink-soft);font-weight:700;">清空後就無法從錯題本找到這些題目囉。</p>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="tool-btn" onclick="closeModal()">取消</button>
+      <button class="tool-btn retry" onclick="state.wrongBook={};saveState();closeModal();updateHeaderStats();renderWrongList();">確定清空</button>
+    </div>
+  `);
+}
+
+// ==================== INIT ====================
+u1EnsurePool('all');
+u3EnsurePools('mix');
+updateHeaderStats();
+</script>
+</body>
+</html>
